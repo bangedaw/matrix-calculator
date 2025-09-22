@@ -1,0 +1,93 @@
+import java.util.Scanner;
+
+public class Matrix {
+    double[][] matriks;
+    int row;
+    int col;
+    public Matrix(int rows, int cols){
+        this.matriks = new double[rows][cols];
+        this.row = rows;
+        this.col = cols;
+    }
+
+    public Matrix(Scanner Scanner){ //belom bikin yang baca dari file
+        System.out.print("row 1-11: ");
+        this.row = Scanner.nextInt();
+
+        System.out.print("col 1-11: ");
+        this.col = Scanner.nextInt();
+        while (this.row > 11 || this.row <= 0 || this.col > 11 || this.col <= 0){
+            System.out.print("Ulang! row 1-11: ");
+            this.row = Scanner.nextInt();
+
+            System.out.print("col 1-11: ");
+            this.col = Scanner.nextInt();
+
+            if (this.row <= 11 && this.row > 0 && this.col <= 11 && this.col > 0){
+                break;
+            }
+        }
+        this.matriks = new double[this.row][this.col];
+        for (int i = 0; i < this.row; i++) {
+            for (int j = 0; j < this.col; j++) {
+                System.out.print("M[" + (i+1) + "][" + (j+1) + "]: ");
+                this.matriks[i][j] = Scanner.nextDouble();
+            }
+        }
+    }
+
+    public int getRow(){
+        return this.row;
+    }
+
+    public int getCol(){
+        return this.col;
+    }
+
+    public double getELmt(int i, int j){
+        return this.matriks[i][j];
+    }
+
+    public void setElmt(int i, int j, double element){
+        this.matriks[i][j] = element;
+    }
+
+    public boolean isMatrixValid(){
+        return (this.matriks != null);
+    }
+
+    public boolean equals(Matrix m){
+        if (m == null) return false;
+        if (getRow() == m.getRow() && getCol() == m.getCol()){
+            for (int i = 0; i < getRow(); i++) {
+                for (int j = 0; j < getCol(); j++) {
+                    if (getELmt(i,j) != m.getELmt(i,j)) return false;
+                }
+            }
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
+
+    public Matrix transpose(){
+        Matrix hasil = new Matrix(this.col, this.row);
+        for (int i = 0; i < row; i++) {
+            for (int j = 0; j < col; j++) {
+                hasil.setElmt(j,i,getELmt(i,j));
+            }
+        }
+        return hasil;
+    }
+
+    public void print() {
+        for (int i = 0; i < getRow(); i++) {
+            for (int j = 0; j < getCol(); j++) {
+                System.out.print(this.matriks[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+
+}
