@@ -54,7 +54,7 @@ public class Spl {
             int idx = m.findNolMundur(prosesRow);
 
             if (idx != -1){
-                for (int i = prosesRow - 1; i >= 0; i--) {
+                for (int i = prosesRow - 1; i >= 0; i--) { //fase mundur
                     double temp = m.getELmt(i, idx);
                     if (temp != 0){
                         m.tambahBaris(i + 1, prosesRow + 1, -temp);
