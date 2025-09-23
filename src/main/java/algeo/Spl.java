@@ -2,16 +2,16 @@ package algeo;
 
 public class Spl {
 
-    public void gauss(Matrix m) {
+    public void gauss(Matrix m){
         int prosesRow = 0;
         int prosesCol  = 0;
 
-        while (prosesRow < m.getRow() && prosesCol < m.getCol()) {
+        while (prosesRow < m.getRow() && prosesCol < m.getCol()){
 
             int idx = m.findNol(prosesRow, prosesCol);
 
-            if (idx != -1) {
-                if (idx != prosesRow) {
+            if (idx != -1){
+                if (idx != prosesRow){
                     m.tukerBaris(prosesRow + 1, idx + 1);
                     System.out.println("*) Menempatkan angka bukan nol pertama di baris ke-" + (prosesRow + 1));
                     m.printMatrix();
@@ -24,7 +24,7 @@ public class Spl {
                 m.printMatrix();
 
 
-                for (int i = prosesRow + 1; i < m.getRow(); i++) { //bikin dibawah 1 jd 0
+                for (int i = prosesRow + 1; i < m.getRow(); i++){ //bikin dibawah 1 jd 0
                     double temp = m.getELmt(i, prosesCol);
                     if (temp != 0) {
                         m.tambahBaris(i + 1, prosesRow + 1, -temp);
@@ -36,7 +36,7 @@ public class Spl {
                 prosesRow++;
                 prosesCol++;
 
-            } else {
+            } else{
                 prosesCol++;
             }
         }
