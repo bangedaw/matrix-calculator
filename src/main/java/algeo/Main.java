@@ -64,7 +64,7 @@ public class Main {
         System.out.print("Input pilihan anda (0-5): ");
         String optionInput = scanner.nextLine();
         while (!optionInput.equals("0") && !optionInput.equals("1") && !optionInput.equals("2") && !optionInput.equals("3") && !optionInput.equals("4") && !optionInput.equals("5")){
-            System.out.println("ULANG! Input belum sesuai!");
+            System.out.println("\nULANG! Input belum sesuai!");
             System.out.print("Input pilihan anda (0-5): ");
             optionInput = scanner.nextLine();
         }
@@ -74,7 +74,7 @@ public class Main {
 
             // SPL
             else if (optionInput.equals("1")){
-                System.out.println("----- SPL -----");
+                System.out.println("\n----- SPL -----");
                 System.out.println("Pilihan Menu:");
                 System.out.println("1. Metode Eliminasi Gauss");
                 System.out.println("2. Metode Eliminasi Gauss-Jordan");
@@ -91,11 +91,11 @@ public class Main {
 
                 // GAUSS
                 if (option1.equals("1")){
-                    System.out.println("--- OPSI MATRIKS ---");
+                    System.out.println("\n--- OPSI MATRIKS ---");
                     System.out.println("1. Input Manual");
                     System.out.println("2. File");
 
-                    System.out.print("Input pilihan anda (1-4): ");
+                    System.out.print("Input pilihan anda (1-2): ");
                     String option1_1 = scanner.nextLine();
                     while (!option1_1.equals("1") && !option1_1.equals("2")){
                         System.out.println("ULANG! Input belum sesuai!");
@@ -104,11 +104,12 @@ public class Main {
                     }
 
                     if (option1_1.equals(("1"))){
-                        System.out.println("---- SPL: GAUSS ----\n");
+                        System.out.println("\n---- SPL: GAUSS ----\n");
                         System.out.print("Masukkan row: ");
                         int tempRow = scanner.nextInt();
 
                         System.out.print("Masukkan col: ");
+                        System.out.print("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
                         int tempCol = scanner.nextInt();
                         Matrix matriksSPL = new Matrix(tempRow, tempCol);
                         matriksSPL.readMatrix();
@@ -120,11 +121,11 @@ public class Main {
                         opsiSpl.printSPL(matriksSPL);
                     }
                 } else if (option1.equals("2")){
-                    System.out.println("--- OPSI MATRIKS ---");
+                    System.out.println("\n--- OPSI MATRIKS ---");
                     System.out.println("1. Input Manual");
                     System.out.println("2. File");
 
-                    System.out.print("Input pilihan anda (1-4): ");
+                    System.out.print("Input pilihan anda (1-2): ");
                     String option1_2 = scanner.nextLine();
                     while (!option1_2.equals("1") && !option1_2.equals("2")){
                         System.out.println("ULANG! Input belum sesuai!");
@@ -138,6 +139,7 @@ public class Main {
                         int tempRow = scanner.nextInt();
 
                         System.out.print("Masukkan col: ");
+                        System.out.print("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
                         int tempCol = scanner.nextInt();
                         Matrix matriksSPL = new Matrix(tempRow, tempCol);
                         matriksSPL.readMatrix();
@@ -150,6 +152,50 @@ public class Main {
                     }
                 }
 
+            } else if (optionInput.equals("2")) {
+                System.out.println("----- Determinan -----");
+                System.out.println("Pilihan Menu:");
+                System.out.println("1. Metode Ekspansi Kofaktor");
+                System.out.println("2. Metode Reduksi Baris (OBE)");
+
+                System.out.print("Input pilihan anda (1-2): ");
+                String option1 = scanner.nextLine();
+                while (!option1.equals("1") && !option1.equals("2")) {
+                    System.out.println("ULANG! Input belum sesuai!");
+                    System.out.print("Input pilihan anda (1-2): ");
+                    option1 = scanner.nextLine();
+                }
+
+                // EKSPANSI KOFAKTOR
+                if (option1.equals("1")) {
+                    System.out.println("--- OPSI MATRIKS ---");
+                    System.out.println("1. Input Manual");
+                    System.out.println("2. File");
+
+                    System.out.print("Input pilihan anda (1-2): ");
+                    String option2_1 = scanner.nextLine();
+                    while (!option2_1.equals("1") && !option2_1.equals("2")) {
+                        System.out.println("ULANG! Input belum sesuai!");
+                        System.out.print("Input pilihan anda (1-2): ");
+                        option2_1 = scanner.nextLine();
+                    }
+                    if (option2_1.equals(("1"))) {
+                        System.out.println("---- DETERMINAN: EKSPANSI KOFAKTOR ----\n");
+                        System.out.print("Masukkan row: ");
+                        int tempRow = scanner.nextInt();
+
+                        System.out.print("Masukkan col: ");
+                        System.out.print("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
+                        int tempCol = scanner.nextInt();
+                        Matrix matriksDet = new Matrix(tempRow, tempCol);
+                        matriksDet.readMatrix();
+
+                        System.out.println("Ekspansi Kofaktor secara baris ke-1");
+
+                        Determinan det = new Determinan();
+                        System.out.println("\nHasil dari determinan: " + det.ekspansiKofaktor(matriksDet));
+                    }
+                }
             }
             inputValid = false;
         }

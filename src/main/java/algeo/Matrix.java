@@ -162,4 +162,25 @@ public class Matrix {
         }
         return -1;
     }
+
+    public Matrix submatrix(int xRow, int xCol){
+        Matrix temp = new Matrix(this.row - 1, this.col - 1);
+        int tempRow = 0;
+        for (int i = 0; i < this.getRow(); i++) {
+            if (i == xRow){
+                continue;
+            }
+            int tempCol = 0;
+            for (int j = 0; j < this.getCol(); j++) {
+                if (j == xCol){
+                    continue;
+                }
+                temp.setElmt(tempRow, tempCol, getELmt(i,j));
+                tempCol++;
+            }
+            tempRow++;
+        }
+        return temp;
+    }
+
 }
