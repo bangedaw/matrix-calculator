@@ -2,4 +2,66 @@ package algeo;
 
 public class Spl {
 
+    public void gauss(Matrix m) {
+        System.out.println("---- SPL: GAUSS ----");
+        int prosesRow = 0;
+        int prosesCol  = 0;
+
+        while (prosesRow < m.getRow() && prosesCol < m.getCol()) {
+
+            int idx = m.findNol(prosesRow, prosesCol);
+
+            if (idx != -1) {
+                if (idx != prosesRow) {
+                    m.tukerBaris(prosesRow + 1, idx + 1);
+                    System.out.println("*) Menempatkan angka bukan nol pertama di baris ke-" + (prosesRow + 1));
+                    m.printMatrix();
+                }
+
+
+                double val = m.getELmt(prosesRow, prosesCol); //bikin jd 1
+                m.kaliBaris(prosesRow + 1, (1 / val));
+                System.out.println("*) Membuat angka bukan nol pertama menjadi 1 pada baris ke-" + (prosesRow + 1));
+                m.printMatrix();
+
+
+                for (int i = prosesRow + 1; i < m.getRow(); i++) { //bikin dibawah 1 jd 0
+                    double temp = m.getELmt(i, prosesCol);
+                    if (temp != 0) {
+                        m.tambahBaris(i + 1, prosesRow + 1, -temp);
+                        System.out.println("*) Membuat angka dibawah 1 menjadi 0 pada baris ke-" + i);
+                        m.printMatrix();
+                    }
+                }
+
+                prosesRow++;
+                prosesCol++;
+
+            } else {
+                prosesCol++;
+            }
+        }
+    }
+
+    public void printSPL(Matrix m){ // belom yang kalo dia solusi unik
+        System.out.println("---- KESIMPULAN ----");
+        for (int i = 0; i < m.getRow(); i++) {
+            boolean baris0 = true;
+            for (int j = 0; j < m.getCol()-1; j++) {
+                if (m.getELmt(i,j) != 0){
+                    baris0 = false;
+                    break;
+                }
+            }
+            if (baris0 && m.getELmt(i, m.getCol() - 1) == 0){
+                System.out.println("SPL memiliki banyak solusi!");
+                return;
+            } else if (baris0 && m.getELmt(i, m.getCol() - 1) != 0){
+                System.out.println("SPL tidak memiliki solusi!");
+                return;
+            }
+        }
+
+
+    }
 }

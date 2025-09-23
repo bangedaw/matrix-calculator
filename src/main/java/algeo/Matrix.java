@@ -87,7 +87,11 @@ public class Matrix {
     public void printMatrix() {
         for (int i = 0; i < getRow(); i++) {
             for (int j = 0; j < getCol(); j++) {
-                System.out.print(this.matriks[i][j] + " ");
+                double temp = getELmt(i,j);
+                if (temp == -0.0){
+                    temp = 0.0;
+                }
+                System.out.print(temp + " ");
             }
             System.out.println();
         }
@@ -139,5 +143,14 @@ public class Matrix {
             setElmt(baris, n, temp);
             n++;
         }
+    }
+
+    public int findNol(int baris, int kolom) { //baris pertama yang elemennya ga nol di sebuah kolom
+        for (int i = baris; i < getRow(); i++) {
+            if (getELmt(i, kolom) != 0) {
+                return i;
+            }
+        }
+        return -1;
     }
 }

@@ -5,7 +5,6 @@ public class Main {
     public static void main(String[] args){
         Scanner scanner = new Scanner(System.in);
 
-        // BUAT NGETES DOANG
 //        System.out.print("Masukkan row: ");
 //        int tempRow = scanner.nextInt();
 //
@@ -23,10 +22,37 @@ public class Main {
 //        m.kaliBaris(1, 2);
 //        System.out.println();
 //        m.printMatrix();
+//
+//
+//        System.out.println("\n--- MENU SISTEM PERSAMAAN LINIER ---");
+//        System.out.print("Masukkan row: ");
+//        int tempRow = scanner.nextInt();
+//
+//        System.out.print("Masukkan col: ");
+//        int tempCol = scanner.nextInt();
+//        Matrix matriksSPL = new Matrix(tempRow, tempCol);
+//        matriksSPL.readMatrix();
+//
+//        System.out.println("\nMatriks Awal Anda:");
+//        matriksSPL.printMatrix();
+//
+//        // 2. Buat objek dari kelas Spl
+//        Spl splCalculator = new Spl();
+//
+//        // 3. Panggil method gauss untuk mengubah matriks
+//        splCalculator.gauss(matriksSPL);
+//
+//        System.out.println("\nHasil Akhir (Bentuk Eselon Baris):");
+//        matriksSPL.printMatrix();
 
-
-        // belom kelar jujur
-        System.out.println("----------MATRIX APP---------");
+        System.out.print("██╗███╗   ██╗████████╗███████╗██████╗ ██╗   ██╗██████╗ ███████╗██╗    ██████╗ ██╗ █████╗ ███╗   ███╗███████╗████████╗███████╗██████╗ \n" +
+                "██║████╗  ██║╚══██╔══╝██╔════╝██╔══██╗██║   ██║██╔══██╗██╔════╝██║    ██╔══██╗██║██╔══██╗████╗ ████║██╔════╝╚══██╔══╝██╔════╝██╔══██╗\n" +
+                "██║██╔██╗ ██║   ██║   █████╗  ██████╔╝██║   ██║██████╔╝███████╗██║    ██║  ██║██║███████║██╔████╔██║█████╗     ██║   █████╗  ██████╔╝\n" +
+                "██║██║╚██╗██║   ██║   ██╔══╝  ██╔══██╗██║   ██║██╔═══╝ ╚════██║██║    ██║  ██║██║██╔══██║██║╚██╔╝██║██╔══╝     ██║   ██╔══╝  ██╔══██╗\n" +
+                "██║██║ ╚████║   ██║   ███████╗██║  ██║╚██████╔╝██║     ███████║██║    ██████╔╝██║██║  ██║██║ ╚═╝ ██║███████╗   ██║   ███████╗██║  ██║\n" +
+                "╚═╝╚═╝  ╚═══╝   ╚═╝   ╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝     ╚══════╝╚═╝    ╚═════╝ ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝   ╚═╝   ╚══════╝╚═╝  ╚═╝\n" +
+                "                                                                                                                                     \n");
+        System.out.println("---------- MATRIX APP ---------");
         System.out.println("Pilihan Menu:");
         System.out.println("0. Quit");
         System.out.println("1. Sistem Persamaan Linier");
@@ -45,9 +71,57 @@ public class Main {
         boolean inputValid = true;
         while (inputValid){
             if (optionInput.equals("0")) break;
+
+            // SPL
             else if (optionInput.equals("1")){
-                //masuk ke spl
+                System.out.println("----- SPL -----");
+                System.out.println("Pilihan Menu:");
+                System.out.println("1. Metode Eliminasi Gauss");
+                System.out.println("2. Metode Eliminasi Gauss-Jordan");
+                System.out.println("3. Metode Kaidah Cramer");
+                System.out.println("4. Metode Matriks Balikan");
+
+                System.out.print("Input pilihan anda (1-4): ");
+                String option1 = scanner.nextLine();
+                while (!option1.equals("1") && !option1.equals("2") && !option1.equals("3") && !option1.equals("4")){
+                    System.out.println("ULANG! Input belum sesuai!");
+                    System.out.print("Input pilihan anda (1-4): ");
+                    option1 = scanner.nextLine();
+                }
+
+                // GAUSS
+                if (option1.equals("1")){
+                    System.out.println("--- OPSI MATRIKS ---");
+                    System.out.println("1. Input Manual");
+                    System.out.println("2. File");
+
+                    System.out.print("Input pilihan anda (1-4): ");
+                    String option1_1 = scanner.nextLine();
+                    while (!option1_1.equals("1") && !option1_1.equals("2")){
+                        System.out.println("ULANG! Input belum sesuai!");
+                        System.out.print("Input pilihan anda (1-2): ");
+                        option1_1 = scanner.nextLine();
+                    }
+
+                    if (option1_1.equals(("1"))){
+                        System.out.print("Masukkan row: ");
+                        int tempRow = scanner.nextInt();
+
+                        System.out.print("Masukkan col: ");
+                        int tempCol = scanner.nextInt();
+                        Matrix matriksSPL = new Matrix(tempRow, tempCol);
+                        matriksSPL.readMatrix();
+
+                        Spl opsiSpl = new Spl();
+                        opsiSpl.gauss(matriksSPL);
+                        System.out.println("\nBentuk Matriks Final: ");
+                        matriksSPL.printMatrix();
+                        opsiSpl.printSPL(matriksSPL);
+                    }
+                }
+
             }
+            inputValid = false;
         }
 
     }
