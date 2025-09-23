@@ -104,6 +104,7 @@ public class Main {
                     }
 
                     if (option1_1.equals(("1"))){
+                        System.out.println("---- SPL: GAUSS ----\n");
                         System.out.print("Masukkan row: ");
                         int tempRow = scanner.nextInt();
 
@@ -114,6 +115,35 @@ public class Main {
 
                         Spl opsiSpl = new Spl();
                         opsiSpl.gauss(matriksSPL);
+                        System.out.println("\nBentuk Matriks Final: ");
+                        matriksSPL.printMatrix();
+                        opsiSpl.printSPL(matriksSPL);
+                    }
+                } else if (option1.equals("2")){
+                    System.out.println("--- OPSI MATRIKS ---");
+                    System.out.println("1. Input Manual");
+                    System.out.println("2. File");
+
+                    System.out.print("Input pilihan anda (1-4): ");
+                    String option1_2 = scanner.nextLine();
+                    while (!option1_2.equals("1") && !option1_2.equals("2")){
+                        System.out.println("ULANG! Input belum sesuai!");
+                        System.out.print("Input pilihan anda (1-2): ");
+                        option1_2 = scanner.nextLine();
+                    }
+
+                    if (option1_2.equals(("1"))){
+                        System.out.println("---- SPL: GAUSS-JORDAN ----\n");
+                        System.out.print("Masukkan row: ");
+                        int tempRow = scanner.nextInt();
+
+                        System.out.print("Masukkan col: ");
+                        int tempCol = scanner.nextInt();
+                        Matrix matriksSPL = new Matrix(tempRow, tempCol);
+                        matriksSPL.readMatrix();
+
+                        Spl opsiSpl = new Spl();
+                        opsiSpl.gaussJordan(matriksSPL);
                         System.out.println("\nBentuk Matriks Final: ");
                         matriksSPL.printMatrix();
                         opsiSpl.printSPL(matriksSPL);

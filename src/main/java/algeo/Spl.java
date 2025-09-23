@@ -3,7 +3,6 @@ package algeo;
 public class Spl {
 
     public void gauss(Matrix m) {
-        System.out.println("---- SPL: GAUSS ----");
         int prosesRow = 0;
         int prosesCol  = 0;
 
@@ -43,6 +42,31 @@ public class Spl {
         }
     }
 
+
+    public void gaussJordan(Matrix m){
+        System.out.println("1.) GAUSS TERLEBIH DAHULU");
+        gauss(m);
+
+        System.out.println("\n2.) GAUSS-JORDAN");
+        int prosesRow = m.row - 1;
+
+        while (prosesRow >= 0){
+            int idx = m.findNolMundur(prosesRow);
+
+            if (idx != -1){
+                for (int i = prosesRow - 1; i >= 0; i--) {
+                    double temp = m.getELmt(i, idx);
+                    if (temp != 0){
+                        m.tambahBaris(i + 1, prosesRow + 1, -temp);
+                        System.out.println("*) Membuat angka diatas 1 menjadi 0 pada baris ke-" + (i + 1));
+                        m.printMatrix();
+                    }
+                }
+                prosesRow--;
+            }
+        }
+    }
+
     public void printSPL(Matrix m){ // belom yang kalo dia solusi unik
         System.out.println("---- KESIMPULAN ----");
         for (int i = 0; i < m.getRow(); i++) {
@@ -58,6 +82,9 @@ public class Spl {
                 return;
             } else if (baris0 && m.getELmt(i, m.getCol() - 1) != 0){
                 System.out.println("SPL tidak memiliki solusi!");
+                return;
+            } else{
+                System.out.println("SPL punya solusi unik: ");
                 return;
             }
         }

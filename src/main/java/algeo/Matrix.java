@@ -153,4 +153,13 @@ public class Matrix {
         }
         return -1;
     }
+
+    public int findNolMundur(int baris) {
+        for (int i = 0; i < getCol(); i++) {
+            if (getELmt(baris, i) == 1.0){
+                return i;
+            }
+        }
+        return -1;
+    }
 }
