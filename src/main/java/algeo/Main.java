@@ -5,46 +5,6 @@ public class Main {
     public static void main(String[] args){
         Scanner scanner = new Scanner(System.in);
 
-//        System.out.print("Masukkan row: ");
-//        int tempRow = scanner.nextInt();
-//
-//        System.out.print("Masukkan col: ");
-//        int tempCol = scanner.nextInt();
-//        Matrix m = new Matrix(tempRow, tempCol);
-//        m.readMatrix();
-//        m.printMatrix();
-//        m.tukerBaris(1,2);
-//        System.out.println();
-//        m.printMatrix();
-//        m.tambahBaris(1, 2, 4);
-//        System.out.println();
-//        m.printMatrix();
-//        m.kaliBaris(1, 2);
-//        System.out.println();
-//        m.printMatrix();
-//
-//
-//        System.out.println("\n--- MENU SISTEM PERSAMAAN LINIER ---");
-//        System.out.print("Masukkan row: ");
-//        int tempRow = scanner.nextInt();
-//
-//        System.out.print("Masukkan col: ");
-//        int tempCol = scanner.nextInt();
-//        Matrix matriksSPL = new Matrix(tempRow, tempCol);
-//        matriksSPL.readMatrix();
-//
-//        System.out.println("\nMatriks Awal Anda:");
-//        matriksSPL.printMatrix();
-//
-//        // 2. Buat objek dari kelas Spl
-//        Spl splCalculator = new Spl();
-//
-//        // 3. Panggil method gauss untuk mengubah matriks
-//        splCalculator.gauss(matriksSPL);
-//
-//        System.out.println("\nHasil Akhir (Bentuk Eselon Baris):");
-//        matriksSPL.printMatrix();
-
         System.out.print("██╗███╗   ██╗████████╗███████╗██████╗ ██╗   ██╗██████╗ ███████╗██╗    ██████╗ ██╗ █████╗ ███╗   ███╗███████╗████████╗███████╗██████╗ \n" +
                 "██║████╗  ██║╚══██╔══╝██╔════╝██╔══██╗██║   ██║██╔══██╗██╔════╝██║    ██╔══██╗██║██╔══██╗████╗ ████║██╔════╝╚══██╔══╝██╔════╝██╔══██╗\n" +
                 "██║██╔██╗ ██║   ██║   █████╗  ██████╔╝██║   ██║██████╔╝███████╗██║    ██║  ██║██║███████║██╔████╔██║█████╗     ██║   █████╗  ██████╔╝\n" +
@@ -109,8 +69,8 @@ public class Main {
                         int tempRow = scanner.nextInt();
 
                         System.out.print("Masukkan col: ");
-                        System.out.print("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
                         int tempCol = scanner.nextInt();
+                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
                         Matrix matriksSPL = new Matrix(tempRow, tempCol);
                         matriksSPL.readMatrix();
 
@@ -139,8 +99,8 @@ public class Main {
                         int tempRow = scanner.nextInt();
 
                         System.out.print("Masukkan col: ");
-                        System.out.print("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
                         int tempCol = scanner.nextInt();
+                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
                         Matrix matriksSPL = new Matrix(tempRow, tempCol);
                         matriksSPL.readMatrix();
 
@@ -180,13 +140,13 @@ public class Main {
                         option2_1 = scanner.nextLine();
                     }
                     if (option2_1.equals(("1"))) {
-                        System.out.println("---- DETERMINAN: EKSPANSI KOFAKTOR ----\n");
+                        System.out.println("\n---- DETERMINAN: EKSPANSI KOFAKTOR ----\n");
                         System.out.print("Masukkan row: ");
                         int tempRow = scanner.nextInt();
 
                         System.out.print("Masukkan col: ");
-                        System.out.print("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
                         int tempCol = scanner.nextInt();
+                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
                         Matrix matriksDet = new Matrix(tempRow, tempCol);
                         matriksDet.readMatrix();
 
@@ -194,6 +154,34 @@ public class Main {
 
                         Determinan det = new Determinan();
                         System.out.println("\nHasil dari determinan: " + det.ekspansiKofaktor(matriksDet));
+                    }
+
+                // REDUKSI BARIS
+                } else {
+                    System.out.println("--- OPSI MATRIKS ---");
+                    System.out.println("1. Input Manual");
+                    System.out.println("2. File");
+
+                    System.out.print("Input pilihan anda (1-2): ");
+                    String option2_2 = scanner.nextLine();
+                    while (!option2_2.equals("1") && !option2_2.equals("2")) {
+                        System.out.println("ULANG! Input belum sesuai!");
+                        System.out.print("Input pilihan anda (1-2): ");
+                        option2_2 = scanner.nextLine();
+                    }
+                    if (option2_2.equals(("1"))) {
+                        System.out.println("\n---- DETERMINAN: REDUKSI BARIS OBE ----\n");
+                        System.out.print("Masukkan row: ");
+                        int tempRow = scanner.nextInt();
+
+                        System.out.print("Masukkan col: ");
+                        int tempCol = scanner.nextInt();
+                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
+                        Matrix matriksDet = new Matrix(tempRow, tempCol);
+                        matriksDet.readMatrix();
+
+                        Determinan det = new Determinan();
+                        System.out.println("\nHasil dari determinan: " + det.reduksiBaris(matriksDet));
                     }
                 }
             }

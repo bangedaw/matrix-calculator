@@ -28,7 +28,7 @@ public class Spl {
                     double temp = m.getELmt(i, prosesCol);
                     if (temp != 0) {
                         m.tambahBaris(i + 1, prosesRow + 1, -temp);
-                        System.out.println("*) Membuat angka dibawah 1 menjadi 0 pada baris ke-" + i);
+                        System.out.println("*) Membuat angka dibawah 1 menjadi 0 pada baris ke-" + (i + 1));
                         m.printMatrix();
                     }
                 }
@@ -80,7 +80,7 @@ public class Spl {
             if (baris0 && m.getELmt(i, m.getCol() - 1) == 0){
                 System.out.println("SPL memiliki banyak solusi!");
                 return;
-            } else if (baris0 && m.getELmt(i, m.getCol() - 1) != 0){
+            } else if (!baris0 && m.getELmt(i, m.getCol() - 1) != 0){
                 System.out.println("SPL tidak memiliki solusi!");
                 return;
             } else{

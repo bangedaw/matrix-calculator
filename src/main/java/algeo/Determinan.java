@@ -28,4 +28,58 @@ public class Determinan {
                 return det;
         }
     }
+
+    public double reduksiBaris(Matrix m){ //basically pake gauss cuma bedanya dia ngetrack jg kayak kalo dituker tuh brp kali karena ya aturannya gt dah
+        if (m.getCol() != m.getRow()){
+            return Double.NaN;
+        } else{
+            double nTuker = 1.0;
+
+            int prosesRow = 0;
+            int prosesCol = 0;
+
+            while (prosesRow < m.getRow() && prosesCol < m.getCol()) {
+                int idx = m.findNol(prosesRow, prosesCol);
+                if (idx != -1) {
+
+                    if (idx != prosesRow) {
+                        m.tukerBaris(prosesRow + 1, idx + 1); //tuker sama yang ga 0 ke baris lain
+                        nTuker *= -1;
+                        System.out.println("*) Menempatkan angka bukan nol pertama di baris ke-" + (prosesRow + 1));
+                        m.printMatrix();
+                    }
+
+                    double val = m.getELmt(prosesRow, prosesCol);
+                    nTuker *= val;
+                    m.kaliBaris(prosesRow + 1, (1.0 / val)); //bikin jadi 1
+                    System.out.println("*) Membuat angka bukan nol pertama menjadi 1 pada baris ke-" + (prosesRow + 1));
+                    m.printMatrix();
+                    for (int i = prosesRow + 1; i < m.getRow(); i++) {
+                        double x = m.getELmt(i, prosesCol);
+                        if (x != 0) {
+                            m.tambahBaris(i + 1, prosesRow + 1, -x);
+                            System.out.println("*) Membuat angka dibawah 1 menjadi 0 pada baris ke-" + (i + 1));
+                            m.printMatrix();
+                        }
+                    }
+                    prosesRow++;
+                    prosesCol++;
+                } else{
+                    return 0;
+                }
+            }
+            double hasil = 1.0;
+            System.out.print(nTuker + " * ");
+            for (int i = 0; i < m.getCol(); i++) {
+                hasil *= m.getELmt(i,i);
+                System.out.print(m.getELmt(i,i));
+                if (i != m.getCol() - 1){
+                    System.out.print(" * ");
+                } else{
+                    System.out.println("\n");
+                }
+            }
+            return hasil * nTuker;
+        }
+    }
 }
