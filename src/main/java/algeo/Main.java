@@ -70,7 +70,7 @@ public class Main {
 
                         System.out.print("Masukkan col: ");
                         int tempCol = scanner.nextInt();
-                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
+                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
                         Matrix matriksSPL = new Matrix(tempRow, tempCol);
                         matriksSPL.readMatrix();
 
@@ -100,7 +100,7 @@ public class Main {
 
                         System.out.print("Masukkan col: ");
                         int tempCol = scanner.nextInt();
-                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
+                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
                         Matrix matriksSPL = new Matrix(tempRow, tempCol);
                         matriksSPL.readMatrix();
 
@@ -146,7 +146,7 @@ public class Main {
 
                         System.out.print("Masukkan col: ");
                         int tempCol = scanner.nextInt();
-                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
+                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
                         Matrix matriksDet = new Matrix(tempRow, tempCol);
                         matriksDet.readMatrix();
 
@@ -176,7 +176,7 @@ public class Main {
 
                         System.out.print("Masukkan col: ");
                         int tempCol = scanner.nextInt();
-                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
+                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
                         Matrix matriksDet = new Matrix(tempRow, tempCol);
                         matriksDet.readMatrix();
 
