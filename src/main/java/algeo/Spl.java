@@ -111,7 +111,10 @@ public class Spl {
                 return;
             }
         }
+    }
 
-
+    public void invers(Matrix augmented){
+        InversSolver solver = new InversSolver();
+        solver.solveWithInverse(augmented);
     }
 }

@@ -193,4 +193,23 @@ public class Matrix {
         return copyan;
     }
 
+    public Matrix multiply(Matrix other) {
+        if (this.col != other.row) {
+            System.out.println("Error: Dimensi matriks tidak valid untuk perkalian.");
+            return null;
+        }
+
+        Matrix result = new Matrix(this.row, other.col);
+        for (int i = 0; i < this.row; i++) {
+            for (int j = 0; j < other.col; j++) {
+                double sum = 0;
+                for (int k = 0; k < this.col; k++) {
+                    sum += this.getELmt(i, k) * other.getELmt(k, j);
+                }
+                result.setElmt(i, j, sum);
+            }
+        }
+        return result;
+    }
+
 }
