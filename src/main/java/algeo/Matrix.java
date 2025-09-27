@@ -183,4 +183,14 @@ public class Matrix {
         return temp;
     }
 
+    public Matrix copyMatrixbuatCramer(){
+        Matrix copyan = new Matrix(this.row, this.col-1);
+        for (int i = 0; i < this.getRow(); i++) {
+            for (int j = 0; j < this.getCol()-1; j++) {
+                copyan.setElmt(i,j,this.getELmt(i,j));
+            }
+        }
+        return copyan;
+    }
+
 }

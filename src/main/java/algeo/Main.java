@@ -32,7 +32,7 @@ public class Main {
         while (inputValid){
             if (optionInput.equals("0")) break;
 
-            // SPL
+                // SPL
             else if (optionInput.equals("1")){
                 System.out.println("\n----- SPL -----");
                 System.out.println("Pilihan Menu:");
@@ -110,6 +110,33 @@ public class Main {
                         matriksSPL.printMatrix();
                         opsiSpl.printSPL(matriksSPL);
                     }
+                } else if (option1.equals("3")){
+                    System.out.println("\n--- OPSI MATRIKS ---");
+                    System.out.println("1. Input Manual");
+                    System.out.println("2. File");
+
+                    System.out.print("Input pilihan anda (1-2): ");
+                    String option1_2 = scanner.nextLine();
+                    while (!option1_2.equals("1") && !option1_2.equals("2")){
+                        System.out.println("ULANG! Input belum sesuai!");
+                        System.out.print("Input pilihan anda (1-2): ");
+                        option1_2 = scanner.nextLine();
+                    }
+
+                    if (option1_2.equals(("1"))){
+                        System.out.println("---- SPL: KAIDAH CRAMER ----\n");
+                        System.out.print("Masukkan row: ");
+                        int tempRow = scanner.nextInt();
+
+                        System.out.print("Masukkan col: ");
+                        int tempCol = scanner.nextInt();
+                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
+                        Matrix matriksSPL = new Matrix(tempRow, tempCol);
+                        matriksSPL.readMatrix();
+
+                        Spl opsiSpl = new Spl();
+                        opsiSpl.kaidahCramer(matriksSPL);
+                    }
                 }
 
             } else if (optionInput.equals("2")) {
@@ -156,7 +183,7 @@ public class Main {
                         System.out.println("\nHasil dari determinan: " + det.ekspansiKofaktor(matriksDet));
                     }
 
-                // REDUKSI BARIS
+                    // REDUKSI BARIS
                 } else {
                     System.out.println("--- OPSI MATRIKS ---");
                     System.out.println("1. Input Manual");
