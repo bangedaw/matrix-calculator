@@ -67,6 +67,29 @@ public class Spl {
         }
     }
 
+
+    public void kaidahCramer(Matrix m){
+        Determinan det = new Determinan();
+        Matrix a = new Matrix(m.row, m.col - 1);
+        a = m.copyMatrixbuatCramer();
+        System.out.println("Matriks A:");
+        a.printMatrix();
+        System.out.println("\nDETERMINAN DARI MATRIKS A:");
+        double detA = det.determinanAja(a);
+        System.out.println(detA);
+        System.out.println();
+        for (int i = 0; i < m.getCol()-1; i++) {
+            System.out.println("A" + (i + 1) + ": ");
+            Matrix temp = new Matrix(m.row,m.col-1);
+            temp = m.copyMatrixbuatCramer();
+            for (int j = 0; j < m.getRow(); j++) {
+                temp.setElmt(j,i,m.getELmt(j,m.getCol()-1));
+            }
+            temp.printMatrix();
+            System.out.print("\nx" + (i + 1) + " = det(A" + (i + 1) + ")/det(A) = " + det.determinanAja(temp) + "/" + detA + " = " + (det.determinanAja(temp) / detA + "\n"));
+        }
+    }
+
     public void printSPL(Matrix m){ // belom yang kalo dia solusi unik
         System.out.println("---- KESIMPULAN ----");
         for (int i = 0; i < m.getRow(); i++) {

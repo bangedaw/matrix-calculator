@@ -29,6 +29,25 @@ public class Determinan {
         }
     }
 
+    public double determinanAja(Matrix m) {
+        if (m.getRow() != m.getCol()) {
+            return Double.NaN;
+        }
+        else {
+            if (m.getCol() == 1) {
+                return m.getELmt(0, 0);
+            } else if (m.getCol() == 2) {
+                return ((m.getELmt(0, 0) * m.getELmt(1, 1)) - (m.getELmt(0, 1) * m.getELmt(1, 0)));
+            }
+            double det = 0;
+            for (int i = 0; i < m.getCol(); i++) {
+                Matrix temp = m.submatrix(0,i);
+                det += Math.pow(-1,i) * m.getELmt(0,i) * ekspansiKofaktor(temp);
+            }
+            return det;
+        }
+    }
+
     public double reduksiBaris(Matrix m){ //basically pake gauss cuma bedanya dia ngetrack jg kayak kalo dituker tuh brp kali karena ya aturannya gt dah
         if (m.getCol() != m.getRow()){
             return Double.NaN;
