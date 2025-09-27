@@ -238,6 +238,12 @@ public class Main {
                         System.out.println("\nHasil dari determinan: " + det.reduksiBaris(matriksDet));
                     }
                 }
+            } else if (optionInput.equals("3")){
+                System.out.println("\n----- Matriks Balikan -----");
+
+                InversSolver solver = new InversSolver();
+
+                solver.findInverseMenu();
             }
             inputValid = false;
         }

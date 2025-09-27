@@ -49,8 +49,8 @@ public class Invers {
 
     public static Matrix solveSPLByInverse(Matrix augmented) {
         int m = augmented.getRow();
-        int n = augmented.getCol() - 1;      // kolom terakhir = b
-        if (m != n) return null;             // harus persegi
+        int n = augmented.getCol() - 1;
+        if (m != n) return null;
 
         Matrix A = new Matrix(n, n);
         Matrix b = new Matrix(n, 1);

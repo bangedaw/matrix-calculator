@@ -6,8 +6,6 @@ public class InversSolver {
 
     public void solveWithInverse(Matrix augmentedMatrix) {
         System.out.println("====== PENYELESAIAN SPL DENGAN METODE INVERS ======");
-
-        // Memisahkan matriks A dan vektor b
         int n = augmentedMatrix.getRow();
         if (n != augmentedMatrix.getCol() - 1) {
             System.out.println("Error: Matriks koefisien A harus persegi.");
@@ -28,7 +26,6 @@ public class InversSolver {
         System.out.println("\nVektor Konstanta b:");
         b.printMatrix();
 
-        // Pilihan metode untuk mencari invers
         Scanner scanner = new Scanner(System.in);
         System.out.println("\nPilih metode untuk mencari matriks balikan (A⁻¹):");
         System.out.println("1. Metode Augmentasi (Reduksi Baris)");
@@ -46,7 +43,6 @@ public class InversSolver {
             return;
         }
 
-        // Jika invers tidak ditemukan (matriks singular)
         if (inverseA == null) {
             System.out.println("\nMatriks A adalah matriks singular (determinan = 0), sehingga tidak memiliki balikan.");
             System.out.println("SPL tidak dapat diselesaikan dengan metode ini.");
@@ -55,7 +51,6 @@ public class InversSolver {
 
         System.out.println("\nLangkah Terakhir: Menghitung solusi x = A⁻¹ * b");
         Matrix x = inverseA.multiply(b);
-
         System.out.println("Hasil perkalian A⁻¹ * b:");
         x.printMatrix();
 
@@ -65,12 +60,57 @@ public class InversSolver {
         }
     }
 
+    public void findInverseMenu() {
+        Scanner scanner = new Scanner(System.in);
+
+        // 1. Minta input matriks dari user
+        System.out.println("\n---- MATRIKS BALIKAN ----\n");
+        System.out.print("Masukkan row: ");
+        int tempRow = scanner.nextInt();
+        System.out.print("Masukkan col: ");
+        int tempCol = scanner.nextInt();
+
+        if (tempRow != tempCol) {
+            System.out.println("\nError: Matriks harus persegi untuk memiliki balikan.");
+            return;
+        }
+
+        System.out.println("Masukkan matriks (tiap elemen dipisah spasi, baris dipisah enter): ");
+        Matrix matriksInput = new Matrix(tempRow, tempCol);
+        matriksInput.readMatrix();
+
+        // 2. Minta pilihan metode
+        System.out.println("\nPilih metode untuk mencari matriks balikan:");
+        System.out.println("1. Metode Augmentasi (Reduksi Baris)");
+        System.out.println("2. Metode Adjoin");
+        System.out.print("Pilihan Anda (1-2): ");
+        String choice = scanner.next();
+
+        Matrix inverseMatrix = null;
+        if (choice.equals("1")) {
+            inverseMatrix = findInverseByAugment(matriksInput);
+        } else if (choice.equals("2")) {
+            inverseMatrix = findInverseByAdjoin(matriksInput);
+        } else {
+            System.out.println("Pilihan tidak valid.");
+            return;
+        }
+
+        // 3. Tampilkan hasil akhir
+        if (inverseMatrix == null) {
+            System.out.println("\nMatriks input adalah matriks singular (determinan = 0), sehingga tidak memiliki balikan.");
+        } else {
+            System.out.println("\n--- HASIL AKHIR MATRIKS BALIKAN ---");
+            inverseMatrix.printMatrix();
+        }
+    }
+
+
     private Matrix findInverseByAugment(Matrix A) {
         System.out.println("\n--- MENCARI INVERS DENGAN METODE AUGMENTASI ---");
         int n = A.getRow();
         Matrix aug = new Matrix(n, 2 * n);
 
-        // Membuat matriks augmented [A|I]
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 aug.setElmt(i, j, A.getELmt(i, j));
@@ -81,28 +121,22 @@ public class InversSolver {
         System.out.println("1. Bentuk matriks augmented [A|I]:");
         aug.printMatrix();
 
-        // Proses eliminasi Gauss-Jordan
         System.out.println("\n2. Lakukan Eliminasi Gauss-Jordan untuk mengubah [A|I] menjadi [I|A⁻¹]:");
         Spl splProcessor = new Spl();
-        splProcessor.gaussJordan(aug); // Menggunakan kembali metode Gauss-Jordan yang sudah ada
+        splProcessor.gaussJordan(aug);
 
-        // Cek apakah invers berhasil ditemukan (bagian kiri adalah matriks identitas)
         for (int i = 0; i < n; i++) {
             if (Math.abs(aug.getELmt(i, i) - 1.0) > 1e-9) {
-                return null; // Gagal, matriks singular
+                return null;
             }
         }
 
-        // Ekstrak matriks balikan dari bagian kanan
         Matrix inverse = new Matrix(n, n);
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 inverse.setElmt(i, j, aug.getELmt(i, j + n));
             }
         }
-
-        System.out.println("\nMatriks Balikan (A⁻¹) yang ditemukan:");
-        inverse.printMatrix();
         return inverse;
     }
 
@@ -111,16 +145,15 @@ public class InversSolver {
         int n = A.getRow();
         Determinan detUtil = new Determinan();
 
-        // Langkah 1: Hitung Determinan
-        System.out.println("1. Menghitung determinan matriks A.");
-        double det = detUtil.determinanAja(A);
-        System.out.printf("Determinan(A) = %.3f\n", det);
+        System.out.println("1. Menghitung determinan matriks A dengan ekspansi kofaktor:");
+        // Memanggil ekspansiKofaktor agar langkahnya tercetak
+        double det = detUtil.ekspansiKofaktor(A);
+        System.out.printf("\nDeterminan(A) = %.3f\n", det);
 
         if (Math.abs(det) < 1e-9) {
-            return null; // Matriks singular
+            return null;
         }
 
-        // Langkah 2: Buat Matriks Kofaktor
         System.out.println("\n2. Membentuk Matriks Kofaktor C.");
         Matrix cofactorMatrix = new Matrix(n, n);
         for (int i = 0; i < n; i++) {
@@ -132,12 +165,10 @@ public class InversSolver {
         }
         cofactorMatrix.printMatrix();
 
-        // Langkah 3: Transpose Matriks Kofaktor untuk mendapatkan Adjoin
         System.out.println("\n3. Mentranspose Matriks Kofaktor untuk mendapatkan Matriks Adjoin adj(A).");
         Matrix adjoinMatrix = cofactorMatrix.transpose();
         adjoinMatrix.printMatrix();
 
-        // Langkah 4: Hitung Invers
         System.out.println("\n4. Menghitung matriks balikan dengan rumus: A⁻¹ = (1/det(A)) * adj(A).");
         Matrix inverse = new Matrix(n, n);
         for (int i = 0; i < n; i++) {
@@ -145,9 +176,6 @@ public class InversSolver {
                 inverse.setElmt(i, j, adjoinMatrix.getELmt(i, j) / det);
             }
         }
-
-        System.out.println("\nMatriks Balikan (A⁻¹) yang ditemukan:");
-        inverse.printMatrix();
         return inverse;
     }
 }
