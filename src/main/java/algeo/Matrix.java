@@ -96,11 +96,71 @@ public class Matrix {
             System.out.println();
         }
     }
+    private boolean isNumeric(String str) {
+        if (str == null || str.isEmpty()) {
+            return false;
+        }
+
+        boolean hasDecimalPoint = false;
+        for (int i = 0; i < str.length(); i++) {
+            char c = str.charAt(i);
+
+            if (c == '-') {
+                // Tanda minus hanya valid jika di awal dan string lebih dari 1 karakter
+                if (i != 0 || str.length() == 1) {
+                    return false;
+                }
+            } else if (c == '.') {
+                // Hanya boleh ada satu titik desimal
+                if (hasDecimalPoint) {
+                    return false;
+                }
+                hasDecimalPoint = true;
+            } else if (!Character.isDigit(c)) {
+                // Jika karakter bukan digit (dan bukan '-' atau '.'), maka tidak valid
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private double parseInput(String input) {
+        String sanitizedInput = input.replace(',', '.').replace("(", "").replace(")", ""); // Ganti koma dengan titik
+
+        if (sanitizedInput.contains("/")) {
+            String[] fraction = sanitizedInput.split("/");
+
+            // Validasi format pecahan
+            if (fraction.length == 2 && isNumeric(fraction[0]) && isNumeric(fraction[1])) {
+                double numerator = Double.parseDouble(fraction[0]);
+                double denominator = Double.parseDouble(fraction[1]);
+
+                if (denominator != 0.0) {
+                    return numerator / denominator;
+                } else {
+                    System.out.println("Error: Penyebut tidak boleh nol. Menggunakan nilai 0.");
+                    return 0.0;
+                }
+            } else {
+                System.out.println("Error: Format pecahan '" + input + "' tidak valid. Menggunakan nilai 0.");
+                return 0.0;
+            }
+        } else {
+            // Validasi format angka biasa
+            if (isNumeric(sanitizedInput)) {
+                return Double.parseDouble(sanitizedInput);
+            } else {
+                System.out.println("Error: Input '" + input + "' bukan angka. Menggunakan nilai 0.");
+                return 0.0;
+            }
+        }
+    }
 
     public void readMatrix() {
         for (int i = 0; i < getRow(); i++) {
             for (int j = 0; j < getCol(); j++) {
-                setElmt(i, j, scanner.nextDouble());
+                String input = scanner.next();
+                setElmt(i, j, parseInput(input));
             }
 
         }

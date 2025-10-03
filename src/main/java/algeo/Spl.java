@@ -1,5 +1,6 @@
 package algeo;
 
+
 public class Spl {
 
     public void gauss(Matrix m){
@@ -19,9 +20,11 @@ public class Spl {
 
 
                 double val = m.getELmt(prosesRow, prosesCol); //bikin jd 1
-                m.kaliBaris(prosesRow + 1, (1 / val));
-                System.out.println("*) Membuat angka bukan nol pertama menjadi 1 pada baris ke-" + (prosesRow + 1));
-                m.printMatrix();
+                if (val != 0.0) {
+                    m.kaliBaris(prosesRow + 1, (1 / val));
+                    System.out.println("*) Membuat angka bukan nol pertama menjadi 1 pada baris ke-" + (prosesRow + 1));
+                    m.printMatrix();
+                }
 
 
                 for (int i = prosesRow + 1; i < m.getRow(); i++){ //bikin dibawah 1 jd 0
@@ -43,26 +46,30 @@ public class Spl {
     }
 
 
+
     public void gaussJordan(Matrix m){
         System.out.println("1.) GAUSS TERLEBIH DAHULU");
         gauss(m);
 
         System.out.println("\n2.) GAUSS-JORDAN");
-        int prosesRow = m.row - 1;
+        for (int i = m.getRow() - 1; i >= 0; i--) {
+            int prosesCol = -1;
+            for (int j = 0; j < m.getCol() - 1; j++) {
+                if (m.getELmt(i, j) == 1.0) {
+                    prosesCol = j;
+                    break;
+                }
+            }
 
-        while (prosesRow >= 0){
-            int idx = m.findNolMundur(prosesRow);
-
-            if (idx != -1){
-                for (int i = prosesRow - 1; i >= 0; i--) { //fase mundur
-                    double temp = m.getELmt(i, idx);
-                    if (temp != 0){
-                        m.tambahBaris(i + 1, prosesRow + 1, -temp);
-                        System.out.println("*) Membuat angka diatas 1 menjadi 0 pada baris ke-" + (i + 1));
+            if (prosesCol != -1) {
+                for (int k = i - 1; k >= 0; k--) {
+                    double factor = m.getELmt(k, prosesCol);
+                    if (factor != 0.0) {
+                        m.tambahBaris(k + 1, i + 1, -factor);
+                        System.out.println("*) Membuat 0 di atas 1 pada baris ke-" + (k + 1) + ", kolom " + (prosesCol + 1));
                         m.printMatrix();
                     }
                 }
-                prosesRow--;
             }
         }
     }
@@ -90,27 +97,141 @@ public class Spl {
         }
     }
 
-    public void printSPL(Matrix m){ // belom yang kalo dia solusi unik
+    public void printSPL(Matrix m) {
         System.out.println("---- KESIMPULAN ----");
+
         for (int i = 0; i < m.getRow(); i++) {
-            boolean baris0 = true;
-            for (int j = 0; j < m.getCol()-1; j++) {
-                if (m.getELmt(i,j) != 0){
-                    baris0 = false;
+            boolean isRowZero = true;
+            for (int j = 0; j < m.getCol() - 1; j++) {
+                if (m.getELmt(i, j) != 0.0) {
+                    isRowZero = false;
                     break;
                 }
             }
-            if (baris0 && m.getELmt(i, m.getCol() - 1) == 0){
-                System.out.println("SPL memiliki banyak solusi!");
-                return;
-            } else if (!baris0 && m.getELmt(i, m.getCol() - 1) != 0){
-                System.out.println("SPL tidak memiliki solusi!");
-                return;
-            } else{
-                System.out.println("SPL punya solusi unik: ");
+            if (isRowZero && m.getELmt(i, m.getCol() - 1) != 0.0) {
+                System.out.println("SPL tidak memiliki solusi (inkonsisten).");
                 return;
             }
         }
+<<<<<<< Updated upstream
+=======
+
+        boolean[] isPivotVar = new boolean[m.getCol() - 1];
+        int[] pivotCols = new int[m.getRow()];
+        int pivotCount = 0;
+
+        for (int i = 0; i < m.getRow(); i++) {
+            pivotCols[i] = -1;
+            for (int j = 0; j < m.getCol() - 1; j++) {
+                if (m.getELmt(i, j) != 0.0) {
+                    if (!isPivotVar[j]) {
+                        isPivotVar[j] = true;
+                        pivotCols[i] = j;
+                        pivotCount++;
+                    }
+                    break;
+                }
+            }
+        }
+
+        int numVars = m.getCol() - 1;
+        if (pivotCount == numVars) {
+            System.out.println("SPL punya solusi unik:");
+            double[] solutions = new double[numVars];
+            for(int i = m.getRow() - 1; i >= 0; i--) {
+                if (pivotCols[i] != -1) {
+                    double sum = 0.0;
+                    for(int j = pivotCols[i] + 1; j < numVars; j++) {
+                        sum += m.getELmt(i, j) * solutions[j];
+                    }
+                    solutions[pivotCols[i]] = (m.getELmt(i, numVars) - sum) / m.getELmt(i, pivotCols[i]);
+                }
+            }
+            for (int i = 0; i < solutions.length; i++){
+                System.out.printf("x%d = %.3f\n", i + 1, solutions[i]);
+            }
+
+        } else {
+            System.out.println("SPL memiliki banyak solusi:");
+            String[] params = {"s", "t", "r", "q", "p", "o", "n", "m", "l", "k"};
+            String[] solutions = new String[numVars];
+
+            int freeVarCount = numVars - pivotCount;
+            int[] freeVarIndices = new int[freeVarCount];
+            String[] freeVarParams = new String[freeVarCount];
+
+            int freeVarCounter = 0;
+            for(int i=0; i < numVars; i++){
+                if(!isPivotVar[i]){
+                    solutions[i] = params[freeVarCounter];
+                    freeVarIndices[freeVarCounter] = i;
+                    freeVarParams[freeVarCounter] = params[freeVarCounter];
+                    freeVarCounter++;
+                }
+            }
+
+            // Matriks untuk menyimpan ekspresi solusi: [varIdx][0=konstanta, 1=koef_s, 2=koef_t, ...]
+            double[][] solutionExpressions = new double[numVars][freeVarCount + 1];
+
+            // Inisialisasi ekspresi untuk variabel bebas
+            for(int i=0; i < freeVarCount; i++){
+                int varIdx = freeVarIndices[i];
+                solutionExpressions[varIdx][i+1] = 1.0; // x3 = s -> [0, 1, 0...], x4 = t -> [0, 0, 1, 0...]
+            }
+
+            // Substitusi Mundur
+            for(int i = m.getRow() - 1; i >= 0; i--) {
+                if(pivotCols[i] != -1) {
+                    int pivotVar = pivotCols[i];
+                    double pivotCoeff = m.getELmt(i, pivotVar);
+
+                    // Ambil konstanta dari ruas kanan
+                    solutionExpressions[pivotVar][0] = m.getELmt(i, numVars) / pivotCoeff;
+
+                    // Kurangi dengan suku lain (pindah ruas)
+                    for(int j = pivotVar + 1; j < numVars; j++){
+                        double coeffInEq = m.getELmt(i, j) / pivotCoeff;
+
+                        // Kurangi dengan konstanta dari variabel lain
+                        solutionExpressions[pivotVar][0] -= coeffInEq * solutionExpressions[j][0];
+                        // Kurangi dengan parameter dari variabel lain
+                        for(int k=0; k < freeVarCount; k++){
+                            solutionExpressions[pivotVar][k+1] -= coeffInEq * solutionExpressions[j][k+1];
+                        }
+                    }
+                }
+            }
+
+            // Bangun string dari hasil ekspresi
+            for(int i=0; i<numVars; i++){
+                if(isPivotVar[i]){
+                    StringBuilder sb = new StringBuilder();
+                    double constant = solutionExpressions[i][0];
+                    if(constant != 0.0 || (freeVarCount == 0 && constant == 0.0)){
+                        sb.append(String.format("%.3f", constant));
+                    }
+
+                    for(int k=0; k < freeVarCount; k++){
+                        double coeff = solutionExpressions[i][k+1];
+                        if(coeff != 0.0){
+                            if(sb.length() > 0 && coeff > 0) sb.append(" + ");
+                            else if(coeff < 0) sb.append(" - ");
+
+                            if (Math.abs(coeff) != 1.0) sb.append(String.format("%.3f", Math.abs(coeff)));
+                            sb.append(freeVarParams[k]);
+                        }
+                    }
+                    if(sb.length() == 0) sb.append("0");
+                    solutions[i] = sb.toString();
+                }
+            }
+
+            for(int i=0; i<numVars; i++){
+                System.out.printf("x%d = %s\n", i+1, solutions[i]);
+            }
+        }
+    }
+>>>>>>> Stashed changes
 
 
     }
