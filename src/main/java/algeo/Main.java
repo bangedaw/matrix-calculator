@@ -3,6 +3,7 @@ import java.util.Scanner;
 
 public class Main {
     public static void mainMenu() {
+        System.out.println("\n");
         System.out.print("██╗███╗   ██╗████████╗███████╗██████╗ ██╗   ██╗██████╗ ███████╗██╗    ██████╗ ██╗ █████╗ ███╗   ███╗███████╗████████╗███████╗██████╗ \n" +
                 "██║████╗  ██║╚══██╔══╝██╔════╝██╔══██╗██║   ██║██╔══██╗██╔════╝██║    ██╔══██╗██║██╔══██╗████╗ ████║██╔════╝╚══██╔══╝██╔════╝██╔══██╗\n" +
                 "██║██╔██╗ ██║   ██║   █████╗  ██████╔╝██║   ██║██████╔╝███████╗██║    ██║  ██║██║███████║██╔████╔██║█████╗     ██║   █████╗  ██████╔╝\n" +
@@ -75,6 +76,7 @@ public class Main {
                     Matrix matriksSPL = new Matrix(tempRow, tempCol);
                     System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
                     matriksSPL.readMatrix();
+                    scanner.nextLine();
 
                     Spl opsiSpl = new Spl();
                     opsiSpl.gauss(matriksSPL);
@@ -87,6 +89,7 @@ public class Main {
                     Matrix matriksSPL = new Matrix(tempRow, tempCol);
                     System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
                     matriksSPL.readMatrix();
+                    scanner.nextLine();
 
                     Spl opsiSpl = new Spl();
                     opsiSpl.gaussJordan(matriksSPL);
@@ -108,6 +111,7 @@ public class Main {
                     System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
                     Matrix matriksSPL = new Matrix(tempRow, tempCol);
                     matriksSPL.readMatrix();
+                    scanner.nextLine();
 
                     Spl opsiSpl = new Spl();
                     opsiSpl.kaidahCramer(matriksSPL);
@@ -126,6 +130,7 @@ public class Main {
                     System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
                     Matrix matriksSPL = new Matrix(tempRow, tempCol);
                     matriksSPL.readMatrix();
+                    scanner.nextLine();
 
                     Spl spl = new Spl();
                     spl.invers(matriksSPL);
@@ -180,6 +185,7 @@ public class Main {
                 System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter (max 11x11): ");
                 Matrix matriksDet = new Matrix(tempRow, tempCol);
                 matriksDet.readMatrix();
+                scanner.nextLine();
 
                 System.out.println("Ekspansi Kofaktor secara baris ke-1");
 
@@ -190,6 +196,7 @@ public class Main {
                 System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
                 Matrix matriksDet = new Matrix(tempRow, tempCol);
                 matriksDet.readMatrix();
+                scanner.nextLine();
 
                 Determinan det = new Determinan();
                 System.out.println("\nHasil dari determinan: " + det.reduksiBaris(matriksDet));
