@@ -113,8 +113,6 @@ public class Spl {
                 return;
             }
         }
-<<<<<<< Updated upstream
-=======
 
         boolean[] isPivotVar = new boolean[m.getCol() - 1];
         int[] pivotCols = new int[m.getRow()];
@@ -231,8 +229,9 @@ public class Spl {
             }
         }
     }
->>>>>>> Stashed changes
 
-
+    public void invers(Matrix augmented){
+        InversSolver solver = new InversSolver();
+        solver.solveWithInverse(augmented);
     }
 }

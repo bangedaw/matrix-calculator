@@ -50,11 +50,20 @@ public class Main {
             option1_1 = scanner.nextLine();
         }
         if (option1_1.equals(("1"))) {
+            System.out.println("min 0 dan max 11x11");
             System.out.print("Masukkan row: ");
             int tempRow = scanner.nextInt();
 
             System.out.print("Masukkan col: ");
             int tempCol = scanner.nextInt();
+            while ((tempRow <= 0 || tempRow > 11) || (tempCol <= 0 || tempCol > 11)){
+                System.out.println("ULANG!\nmin 1 dan max 11x11");
+                System.out.print("Masukkan row: ");
+                tempRow = scanner.nextInt();
+
+                System.out.print("Masukkan col: ");
+                tempCol = scanner.nextInt();
+            }
 
             // GAUSS
             switch (option1) {
@@ -67,102 +76,11 @@ public class Main {
                     System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
                     matriksSPL.readMatrix();
 
-<<<<<<< Updated upstream
-                // GAUSS
-                if (option1.equals("1")){
-                    System.out.println("\n--- OPSI MATRIKS ---");
-                    System.out.println("1. Input Manual");
-                    System.out.println("2. File");
-
-                    System.out.print("Input pilihan anda (1-2): ");
-                    String option1_1 = scanner.nextLine();
-                    while (!option1_1.equals("1") && !option1_1.equals("2")){
-                        System.out.println("ULANG! Input belum sesuai!");
-                        System.out.print("Input pilihan anda (1-2): ");
-                        option1_1 = scanner.nextLine();
-                    }
-
-                    if (option1_1.equals(("1"))){
-                        System.out.println("\n---- SPL: GAUSS ----\n");
-                        System.out.print("Masukkan row: ");
-                        int tempRow = scanner.nextInt();
-
-                        System.out.print("Masukkan col: ");
-                        int tempCol = scanner.nextInt();
-                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
-                        Matrix matriksSPL = new Matrix(tempRow, tempCol);
-                        matriksSPL.readMatrix();
-
-                        Spl opsiSpl = new Spl();
-                        opsiSpl.gauss(matriksSPL);
-                        System.out.println("\nBentuk Matriks Final: ");
-                        matriksSPL.printMatrix();
-                        opsiSpl.printSPL(matriksSPL);
-                    }
-                } else if (option1.equals("2")){
-                    System.out.println("\n--- OPSI MATRIKS ---");
-                    System.out.println("1. Input Manual");
-                    System.out.println("2. File");
-
-                    System.out.print("Input pilihan anda (1-2): ");
-                    String option1_2 = scanner.nextLine();
-                    while (!option1_2.equals("1") && !option1_2.equals("2")){
-                        System.out.println("ULANG! Input belum sesuai!");
-                        System.out.print("Input pilihan anda (1-2): ");
-                        option1_2 = scanner.nextLine();
-                    }
-
-                    if (option1_2.equals(("1"))){
-                        System.out.println("---- SPL: GAUSS-JORDAN ----\n");
-                        System.out.print("Masukkan row: ");
-                        int tempRow = scanner.nextInt();
-
-                        System.out.print("Masukkan col: ");
-                        int tempCol = scanner.nextInt();
-                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
-                        Matrix matriksSPL = new Matrix(tempRow, tempCol);
-                        matriksSPL.readMatrix();
-
-                        Spl opsiSpl = new Spl();
-                        opsiSpl.gaussJordan(matriksSPL);
-                        System.out.println("\nBentuk Matriks Final: ");
-                        matriksSPL.printMatrix();
-                        opsiSpl.printSPL(matriksSPL);
-                    }
-                } else if (option1.equals("3")){
-                    System.out.println("\n--- OPSI MATRIKS ---");
-                    System.out.println("1. Input Manual");
-                    System.out.println("2. File");
-
-                    System.out.print("Input pilihan anda (1-2): ");
-                    String option1_2 = scanner.nextLine();
-                    while (!option1_2.equals("1") && !option1_2.equals("2")){
-                        System.out.println("ULANG! Input belum sesuai!");
-                        System.out.print("Input pilihan anda (1-2): ");
-                        option1_2 = scanner.nextLine();
-                    }
-
-                    if (option1_2.equals(("1"))){
-                        System.out.println("---- SPL: KAIDAH CRAMER ----\n");
-                        System.out.print("Masukkan row: ");
-                        int tempRow = scanner.nextInt();
-
-                        System.out.print("Masukkan col: ");
-                        int tempCol = scanner.nextInt();
-                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
-                        Matrix matriksSPL = new Matrix(tempRow, tempCol);
-                        matriksSPL.readMatrix();
-
-                        Spl opsiSpl = new Spl();
-                        opsiSpl.kaidahCramer(matriksSPL);
-                    }
-=======
                     Spl opsiSpl = new Spl();
                     opsiSpl.gauss(matriksSPL);
                     System.out.println("\nBentuk Matriks Final: ");
                     matriksSPL.printMatrix();
                     opsiSpl.printSPL(matriksSPL);
->>>>>>> Stashed changes
                 }
                 case "2" -> {
                     System.out.println("---- SPL: GAUSS-JORDAN ----\n");
@@ -178,25 +96,14 @@ public class Main {
                 }
                 case "3" -> {
                     System.out.println("---- SPL: KAIDAH CRAMER ----\n");
-                    while (tempRow != tempCol) {
+                    while (tempRow != tempCol || tempRow <= 0 || tempCol > 11) {
                         System.out.println("INPUT SALAH! Cramer harus memiliki Row dan Col yang sama!");
+                        System.out.println("min 1 dan max 11x11");
                         System.out.print("Masukkan row: ");
                         tempRow = scanner.nextInt();
 
                         System.out.print("Masukkan col: ");
-<<<<<<< Updated upstream
-                        int tempCol = scanner.nextInt();
-                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
-                        Matrix matriksDet = new Matrix(tempRow, tempCol);
-                        matriksDet.readMatrix();
-
-                        System.out.println("Ekspansi Kofaktor secara baris ke-1");
-
-                        Determinan det = new Determinan();
-                        System.out.println("\nHasil dari determinan: " + det.ekspansiKofaktor(matriksDet));
-=======
                         tempCol = scanner.nextInt();
->>>>>>> Stashed changes
                     }
                     System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
                     Matrix matriksSPL = new Matrix(tempRow, tempCol);
@@ -207,23 +114,14 @@ public class Main {
                 }
                 default -> {
                     System.out.println("---- SPL: MATRIX BALIKAN ----\n");
-                    while (tempRow != tempCol) {
-                        System.out.println("INPUT SALAH! Cramer harus memiliki Row dan Col yang sama!");
+                    while (tempRow != tempCol || tempRow <= 0 || tempCol > 11) {
+                        System.out.println("INPUT SALAH! Balikan harus memiliki Row dan Col yang sama!");
+                        System.out.println("min 1 dan max 11x11");
                         System.out.print("Masukkan row: ");
                         tempRow = scanner.nextInt();
 
                         System.out.print("Masukkan col: ");
-<<<<<<< Updated upstream
-                        int tempCol = scanner.nextInt();
-                        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan kolom dibatasi enter: ");
-                        Matrix matriksDet = new Matrix(tempRow, tempCol);
-                        matriksDet.readMatrix();
-
-                        Determinan det = new Determinan();
-                        System.out.println("\nHasil dari determinan: " + det.reduksiBaris(matriksDet));
-=======
                         tempCol = scanner.nextInt();
->>>>>>> Stashed changes
                     }
                     System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
                     Matrix matriksSPL = new Matrix(tempRow, tempCol);
@@ -242,12 +140,13 @@ public class Main {
         System.out.println("Pilihan Menu:");
         System.out.println("1. Metode Ekspansi Kofaktor");
         System.out.println("2. Metode Reduksi Baris (OBE)");
+        System.out.println("0. Main Menu");
 
-        System.out.print("Input pilihan anda (1-2): ");
+        System.out.print("Input pilihan anda (0-2): ");
         String option1 = scanner.nextLine();
-        while (!option1.equals("1") && !option1.equals("2")) {
+        while (!option1.equals("0") && !option1.equals("1") && !option1.equals("2")) {
             System.out.println("ULANG! Input belum sesuai!");
-            System.out.print("Input pilihan anda (1-2): ");
+            System.out.print("Input pilihan anda (0-2): ");
             option1 = scanner.nextLine();
         }
         System.out.println("--- OPSI MATRIKS ---");
@@ -262,14 +161,23 @@ public class Main {
             option2_1 = scanner.nextLine();
         }
         if (option2_1.equals("1")) {
+            System.out.println("Row dan Col harus sama!\nmin 1 dan max 11x11");
             System.out.print("Masukkan row: ");
             int tempRow = scanner.nextInt();
-
             System.out.print("Masukkan col: ");
             int tempCol = scanner.nextInt();
+            while (tempRow != tempCol || tempRow <= 0 || tempCol > 11) {
+                System.out.println("INPUT SALAH! Balikan harus memiliki Row dan Col yang sama!");
+                System.out.println("min 1 dan max 11x11");
+                System.out.print("Masukkan row: ");
+                tempRow = scanner.nextInt();
+
+                System.out.print("Masukkan col: ");
+                tempCol = scanner.nextInt();
+            }
             if (option1.equals("1")) {
                 System.out.println("\n---- DETERMINAN: EKSPANSI KOFAKTOR ----\n");
-                System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
+                System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter (max 11x11): ");
                 Matrix matriksDet = new Matrix(tempRow, tempCol);
                 matriksDet.readMatrix();
 
@@ -277,7 +185,7 @@ public class Main {
 
                 Determinan det = new Determinan();
                 System.out.println("\nHasil dari determinan: " + det.ekspansiKofaktor(matriksDet));
-            } else {
+            } else if (option1.equals("2")){
                 System.out.println("\n---- DETERMINAN: REDUKSI BARIS OBE ----\n");
                 System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
                 Matrix matriksDet = new Matrix(tempRow, tempCol);
@@ -285,11 +193,34 @@ public class Main {
 
                 Determinan det = new Determinan();
                 System.out.println("\nHasil dari determinan: " + det.reduksiBaris(matriksDet));
+            } else {
+                return;
             }
         }
     }
 
-    //BIKIN INVERS MENU BENTAR
+    public static void inversMenu(Scanner scanner){
+        System.out.println("--- OPSI MATRIKS ---");
+        System.out.println("1. Input Manual");
+        System.out.println("2. File");
+        System.out.println("0. Main Menu");
+
+        System.out.print("Input pilihan anda (0-2): ");
+        String option2_2 = scanner.nextLine();
+        while (!option2_2.equals("0")&&!option2_2.equals("1") && !option2_2.equals("2")) {
+            System.out.println("ULANG! Input belum sesuai!");
+            System.out.print("Input pilihan anda (0-2): ");
+            option2_2 = scanner.nextLine();
+        }
+        if (option2_2.equals("1")) {
+            InversSolver solver = new InversSolver();
+
+            solver.findInverseMenu();
+        } else if (option2_2.equals("0")) {
+            return;
+
+        }
+    }
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -302,7 +233,18 @@ public class Main {
                 optionInput = scanner.nextLine();
             }
             if (optionInput.equals("0")){
-                System.out.println("Makasih yak! Assalamualaikum");
+                System.out.println("\nMakasih yak! Assalamualaikum\n");
+                System.out.println(" $$$$$$\\            $$\\                                  $$$$$$\\                                 $$$\\ $$\\  $$$\\ $$\\ \n" +
+                        "$$  __$$\\           $$ |                                $$  __$$\\                               $$ $$\\$$ |$$ $$\\$$ |\n" +
+                        "$$ /  \\__|$$\\   $$\\ $$ |  $$\\ $$\\   $$\\  $$$$$$\\        $$ /  $$ | $$$$$$\\  $$\\   $$\\  $$$$$$$\\ $$ \\$$$  |$$ \\$$$  |\n" +
+                        "$$ |      $$ |  $$ |$$ | $$  |$$ |  $$ |$$  __$$\\       $$$$$$$$ |$$  __$$\\ $$ |  $$ |$$  _____|\\__|\\___/ \\__|\\___/ \n" +
+                        "$$ |      $$ |  $$ |$$$$$$  / $$ |  $$ |$$ /  $$ |      $$  __$$ |$$ |  \\__|$$ |  $$ |\\$$$$$$\\                      \n" +
+                        "$$ |  $$\\ $$ |  $$ |$$  _$$<  $$ |  $$ |$$ |  $$ |      $$ |  $$ |$$ |      $$ |  $$ | \\____$$\\                     \n" +
+                        "\\$$$$$$  |\\$$$$$$  |$$ | \\$$\\ \\$$$$$$  |$$$$$$$  |      $$ |  $$ |$$ |      \\$$$$$$  |$$$$$$$  |                    \n" +
+                        " \\______/  \\______/ \\__|  \\__| \\______/ $$  ____/       \\__|  \\__|\\__|       \\______/ \\_______/                     \n" +
+                        "                                        $$ |                                                                        \n" +
+                        "                                        $$ |                                                                        \n" +
+                        "                                        \\__|                                                                        ");
                 break;
             }
                 switch (optionInput) {
@@ -315,25 +257,9 @@ public class Main {
                         determinanMenu(scanner);
                         break;
                     case "3":
-                        System.out.println("--- OPSI MATRIKS ---");
-                        System.out.println("1. Input Manual");
-                        System.out.println("2. File");
-
-                        System.out.print("Input pilihan anda (1-2): ");
-                        String option2_2 = scanner.nextLine();
-                        while (!option2_2.equals("1") && !option2_2.equals("2")) {
-                            System.out.println("ULANG! Input belum sesuai!");
-                            System.out.print("Input pilihan anda (1-2): ");
-                            option2_2 = scanner.nextLine();
-                        }
-                        if (option2_2.equals("1")) {
-                            InversSolver solver = new InversSolver();
-
-                            solver.findInverseMenu();
-                        }
+                        inversMenu(scanner);
                         break;
                 }
-//                inputValid = false;
             }
 //        1 3 −2 0 2 0 0
 //        0 0 1 2 0 3 1
