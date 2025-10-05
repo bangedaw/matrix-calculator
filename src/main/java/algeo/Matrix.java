@@ -1,4 +1,9 @@
 package algeo;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Matrix {
@@ -14,7 +19,54 @@ public class Matrix {
         this.col = cols;
     }
 
-    public Matrix(Scanner Scanner) { //belom bikin yang baca dari file
+    public Matrix(String filePath) {
+        List<String[]> lines = new ArrayList<>();
+        try {
+            File file = new File(filePath);
+            Scanner fileScanner = new Scanner(file);
+
+            while (fileScanner.hasNextLine()) {
+                String line = fileScanner.nextLine().trim();
+                if (!line.isEmpty()) {
+                    lines.add(line.split("\\s+")); // Pisahkan berdasarkan spasi
+                }
+            }
+            fileScanner.close();
+
+            if (lines.isEmpty()) {
+                // File kosong, buat matriks 0x0
+                this.row = 0;
+                this.col = 0;
+                this.matriks = new double[0][0];
+                System.out.println("Peringatan: File kosong atau tidak berisi data yang valid.");
+                return;
+            }
+
+            // Inisialisasi dimensi dan matriks
+            this.row = lines.size();
+            this.col = lines.get(0).length;
+            this.matriks = new double[this.row][this.col];
+
+            // Isi matriks dengan data dari file
+            for (int i = 0; i < this.row; i++) {
+                String[] values = lines.get(i);
+                for (int j = 0; j < this.col; j++) {
+                    if (j < values.length) {
+                        setElmt(i, j, parseInput(values[j]));
+                    }
+                }
+            }
+
+        } catch (FileNotFoundException e) {
+            System.out.println("\nError: File tidak ditemukan di path '" + filePath + "'");
+            // Buat matriks tidak valid jika file tidak ditemukan
+            this.row = 0;
+            this.col = 0;
+            this.matriks = new double[0][0];
+        }
+    }
+
+    public Matrix(Scanner Scanner) {
         System.out.print("row 1-11: ");
         this.row = Scanner.nextInt();
 

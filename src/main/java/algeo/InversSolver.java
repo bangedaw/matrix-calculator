@@ -60,31 +60,18 @@ public class InversSolver {
         }
     }
 
-    public void findInverseMenu() {
-        Scanner scanner = new Scanner(System.in);
-
-        // 1. Minta input matriks dari user
-        System.out.println("\n---- MATRIKS BALIKAN ----\n");
-        System.out.print("Masukkan row: ");
-        int tempRow = scanner.nextInt();
-        System.out.print("Masukkan col: ");
-        int tempCol = scanner.nextInt();
-
-
-        while (tempRow != tempCol){
-            System.out.println("INPUT SALAH! Balikan harus memiliki Row dan Col yang sama!");
-            System.out.print("Masukkan row: ");
-            tempRow = scanner.nextInt();
-
-            System.out.print("Masukkan col: ");
-            tempCol = scanner.nextInt();
+    public void findInverseMenu(Matrix matriksInput) {
+        if (!matriksInput.isMatrixValid()){
+            return; // Hentikan jika matriks tidak valid (misal, file tidak ditemukan)
         }
 
-        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
-        Matrix matriksInput = new Matrix(tempRow, tempCol);
-        matriksInput.readMatrix();
+        if (matriksInput.getRow() != matriksInput.getCol()) {
+            System.out.println("\nError: Matriks harus persegi untuk memiliki balikan.");
+            return;
+        }
 
-        // 2. Minta pilihan metode
+        Scanner scanner = new Scanner(System.in);
+        // Minta pilihan metode
         System.out.println("\nPilih metode untuk mencari matriks balikan:");
         System.out.println("1. Metode Augmentasi (Reduksi Baris)");
         System.out.println("2. Metode Adjoin");
@@ -103,7 +90,7 @@ public class InversSolver {
             inverseMatrix = findInverseByAdjoin(matriksInput);
         }
 
-        // 3. Tampilkan hasil akhir
+        // Tampilkan hasil akhir
         if (inverseMatrix == null) {
             System.out.println("\nMatriks input adalah matriks singular (determinan = 0), sehingga tidak memiliki balikan.");
         } else {
