@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class InversSolver {
 
     public void solveWithInverse(Matrix augmentedMatrix) {
-        System.out.println("====== PENYELESAIAN SPL DENGAN METODE INVERS ======");
+        System.out.println("----- SPL DENGAN METODE INVERS -----");
         int n = augmentedMatrix.getRow();
         if (n != augmentedMatrix.getCol() - 1) {
             System.out.println("Error: Matriks koefisien A harus persegi.");
@@ -70,12 +70,17 @@ public class InversSolver {
         System.out.print("Masukkan col: ");
         int tempCol = scanner.nextInt();
 
-        if (tempRow != tempCol) {
-            System.out.println("\nError: Matriks harus persegi untuk memiliki balikan.");
-            return;
+
+        while (tempRow != tempCol){
+            System.out.println("INPUT SALAH! Balikan harus memiliki Row dan Col yang sama!");
+            System.out.print("Masukkan row: ");
+            tempRow = scanner.nextInt();
+
+            System.out.print("Masukkan col: ");
+            tempCol = scanner.nextInt();
         }
 
-        System.out.println("Masukkan matriks (tiap elemen dipisah spasi, baris dipisah enter): ");
+        System.out.println("Masukkan matrix dengan tiap kolom dibatasi spasi dan baris dibatasi enter: ");
         Matrix matriksInput = new Matrix(tempRow, tempCol);
         matriksInput.readMatrix();
 
@@ -87,13 +92,15 @@ public class InversSolver {
         String choice = scanner.next();
 
         Matrix inverseMatrix = null;
+        while (!choice.equals("1") && !choice.equals("2")){
+            System.out.println("ULANG! Input belum sesuai!");
+            System.out.print("Input pilihan anda (1-2): ");
+            choice = scanner.next();
+        }
         if (choice.equals("1")) {
             inverseMatrix = findInverseByAugment(matriksInput);
-        } else if (choice.equals("2")) {
-            inverseMatrix = findInverseByAdjoin(matriksInput);
         } else {
-            System.out.println("Pilihan tidak valid.");
-            return;
+            inverseMatrix = findInverseByAdjoin(matriksInput);
         }
 
         // 3. Tampilkan hasil akhir
@@ -121,7 +128,7 @@ public class InversSolver {
         System.out.println("1. Bentuk matriks augmented [A|I]:");
         aug.printMatrix();
 
-        System.out.println("\n2. Lakukan Eliminasi Gauss-Jordan untuk mengubah [A|I] menjadi [I|A⁻¹]:");
+        System.out.println("\n2. Eliminasi Gauss-Jordan untuk mengubah [A|I] menjadi [I|A⁻¹]:");
         Spl splProcessor = new Spl();
         splProcessor.gaussJordan(aug);
 
@@ -141,7 +148,7 @@ public class InversSolver {
     }
 
     private Matrix findInverseByAdjoin(Matrix A) {
-        System.out.println("\n--- MENCARI INVERS DENGAN METODE ADJOIN ---");
+        System.out.println("\n--- INVERS DENGAN METODE ADJOIN ---");
         int n = A.getRow();
         Determinan detUtil = new Determinan();
 
@@ -154,7 +161,7 @@ public class InversSolver {
             return null;
         }
 
-        System.out.println("\n2. Membentuk Matriks Kofaktor C.");
+        System.out.println("\n2. Membentuk Matriks Kofaktor C");
         Matrix cofactorMatrix = new Matrix(n, n);
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
@@ -165,11 +172,11 @@ public class InversSolver {
         }
         cofactorMatrix.printMatrix();
 
-        System.out.println("\n3. Mentranspose Matriks Kofaktor untuk mendapatkan Matriks Adjoin adj(A).");
+        System.out.println("\n3. Transpose Matriks Kofaktor untuk mendapatkan Matriks Adjoin adj(A)");
         Matrix adjoinMatrix = cofactorMatrix.transpose();
         adjoinMatrix.printMatrix();
 
-        System.out.println("\n4. Menghitung matriks balikan dengan rumus: A⁻¹ = (1/det(A)) * adj(A).");
+        System.out.println("\n4. Menghitung matriks balikan dengan rumus: A⁻¹ = (1/det(A)) * adj(A)");
         Matrix inverse = new Matrix(n, n);
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
