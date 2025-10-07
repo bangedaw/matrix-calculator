@@ -154,6 +154,23 @@ public class Main {
         solver.findInverseMenu(matriksInvers);
     }
 
+    public static void regresiMenu(Scanner scanner) {
+        System.out.println("\n----- REGRESI POLINOMIAL BERGANDA -----");
+
+        Matrix dataMatrix = getMatrixFromInput(scanner);
+        if (!dataMatrix.isMatrixValid() || dataMatrix.getRow() == 0) {
+            System.out.println("Input data gagal, kembali ke menu utama.");
+            return;
+        }
+
+        System.out.print("Masukkan derajat polinomial yang diinginkan: ");
+        int degree = scanner.nextInt();
+        scanner.nextLine(); // Membersihkan buffer
+
+        RegressionSolver regSolver = new RegressionSolver();
+        regSolver.solve(dataMatrix, degree);
+    }
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         while (true) {
@@ -170,7 +187,7 @@ public class Main {
                 case "2" -> determinanMenu(scanner);
                 case "3" -> inversMenu(scanner);
 //                 case "4" -> interpolasiMenu(scanner);
-//                 case "5" -> regresiMenu(scanner);
+                 case "5" -> regresiMenu(scanner);
                 default -> System.out.println("\nULANG! Input belum sesuai!");
             }
         }
