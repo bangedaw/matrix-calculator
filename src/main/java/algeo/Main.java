@@ -307,6 +307,9 @@ public class Main {
                     case "4":
                         runInterpolasiMenu(scanner);
                         break;
+                    case "5":
+                        regresiMenu(scanner);
+                        break;
                 }
             }
 //        1 3 −2 0 2 0 0
