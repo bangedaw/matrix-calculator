@@ -1,85 +1,173 @@
-//package algeo;
-//
-//import java.io.*;
-//import java.util.*;
-//
-//public class Interpolasi {
-//    int n; //jumlah titik sampel
-//    double[] xData; //array x
-//    double[] yData; //array y
-//
-//    public Interpolasi(){//agar bisa dipanggil di kelas lain dengan Interpolasi <nama> = new Interpolasi();
-//        this.n = 0;
-//        this.xData = new double[0];
-//        this.yData = new double[0];
-//    }
-//
-//
-//    public boolean bacaInputManual(){//baca input dan validasi
-//        Scanner scanner = new Scanner(System.in);  //scanner objek dari java.util.scanner
-//
-//        System.out.print("Masukkan jumlah titik sampel (<= 10): ");//masukin jmlh titik sampel
-//        this.n = scanner.nextInt();//masuk ke this.n (public)
-//
-//        //flase kalo salah
-//        if (this.n > 10) {
-//            System.out.println("Error: Jumlah titik sampel tidak boleh lebih dari 10!");
-//            return false;
-//        }
-//        if (this.n < 2) {
-//            System.out.println("Error: Jumlah titik sampel tidak boleh kurang dari 2!");
-//            return false;
-//        }
-//
-//        //Membuat array double dengan jmlh n (dr this.n) elemen
-//        this.xData = new double[n];
-//        this.yData = new double[n];
-//
-//        System.out.println("Masukkan data titik sampel (x y):");
-//        for (int i = 0; i < n; i++) {//loop masukin titik ke 1->n
-//            System.out.print("Titik " + (i + 1) + ": ");
-//            double x = scanner.nextDouble();
-//            double y = scanner.nextDouble();
-//            xData[i] = x;
-//            yData[i] = y;
-//        }
-//        return true;
-//    }
-////-----------------baca file------------------------------------------------------
-////idk nanti
-//
-////-----------------interpolasi polinomial-----------------------------------------
-//    public String persamaan;
-//    public double[][] titikSampel;
-//
-//    public void HasilPolinomial() {
-//        this.persamaan = persamaan;
-//        this.titikSampel = titikSampel;
-//    }
-//
-//    public void hitungPolinomial() {
-//        int drajat = n+1;
-//        Matrix matrixPolinomBerdrajat = buatMatrixPolinomBerdrajat();
-//
-//        //SPL dengan eliminasi Gauss
-//        Spl splDenganGauss = new Spl();
-//        System.out.println("\n=== PROSES ELIMINASI GAUSS-JORDAN ===");
-//        splDenganGauss.gauss(matrixPolinomBerdrajat);
-//        splDenganGauss.printSPL(matrixPolinomBerdrajat);//tolong selesaikan solusi unik spl
-//        //------ini lain terbaru------------------------------------------------------
-//    }
-//    Matrix buatMatrixPolinomBerdrajat(){
-//        int drajat = n+1;
-//        Matrix matrixPolinomBerdrajat = Matrix(n,drajat);
-//        for (int i = 0; i < n; i++) {
-//            for (int j = 0; j < n; j++) {
-//                double element = Math.pow(xData[i], j);
-//                matrixPolinomBerdrajat.setElmt(i, j, element);
-//            }
-//        }
-//        for (int j = 0; j < n; j++) {
-//            matrixPolinomBerdrajat.setElmt(n, j, xData[j]);
-//        }
-//        return matrixPolinomBerdrajat;
-//    }
-//}
+package algeo;
+
+import java.util.Scanner;
+
+public class Interpolasi {
+    int n;
+    double[] xData;
+    double[] yData;
+
+    public Interpolasi() {
+        // Konstruktor sekarang kosong
+    }
+
+    public boolean setDataFromMatrix(Matrix pointsMatrix) {
+        if (!pointsMatrix.isMatrixValid() || pointsMatrix.getCol() != 2) {
+            System.out.println("Interpolasi harus berupa N baris dan 2 kolom (x y).");
+            return false;
+        }
+        this.n = pointsMatrix.getRow();
+        if (this.n < 2) {
+            System.out.println("Interpolasi butuh minimal 2 titik!");
+            return false;
+        }
+
+        this.xData = new double[n];
+        this.yData = new double[n];
+        for (int i = 0; i < n; i++) {
+            this.xData[i] = pointsMatrix.getELmt(i, 0);
+            this.yData[i] = pointsMatrix.getELmt(i, 1);
+        }
+        return true;
+    }
+
+    // --- Metode-metode perhitungan (hitungPolinomial, hitungSplineBezier, dll.) ---
+    // Metode-metode ini sebagian besar tetap sama, hanya parameter scanner yang diteruskan.
+
+    public void hitungPolinomial(Scanner scanner) {
+        Matrix matrixPolinom = buatMatrixPolinom();
+        System.out.println("\nMatriks SPL yang terbentuk:");
+        matrixPolinom.printMatrix();
+
+        Spl splSolver = new Spl();
+        System.out.println("\n---- PROSES ELIMINASI PAKE GAUSS-JORDAN ----");
+        splSolver.gaussJordan(matrixPolinom);
+
+        System.out.println("\nMatriks Eselon Baris Tereduksi (Solusi Koefisien):");
+        matrixPolinom.printMatrix();
+
+        double[] koefisien = new double[n];
+        for (int i = 0; i < n; i++) {
+            koefisien[i] = matrixPolinom.getELmt(i, n);
+        }
+
+        System.out.println("\n--- HASIL INTERPOLASI POLINOMIAL ---");
+        System.out.println("Persamaan Polinomial: " + bangunPersamaanString(koefisien));
+
+        System.out.print("\nMasukkan nilai x untuk diestimasi (ketik huruf untuk keluar): ");
+        while (true) {
+            String nextInput = scanner.nextLine();
+            if (nextInput.isEmpty()) continue; // kalo user enter doang
+            try {
+                double x_est = Double.parseDouble(nextInput);
+                double y_est = 0;
+                for (int i = 0; i < n; i++) {
+                    y_est += koefisien[i] * Math.pow(x_est, i);
+                }
+                System.out.printf(">> Nilai P(%.3f) adalah = %.3f\n", x_est, y_est);
+                System.out.print("\nMasukkan nilai x lain untuk diestimasi (ketik huruf untuk keluar): ");
+            } catch (NumberFormatException e) {
+                break; // keluar loop kalo input bukan angka
+            }
+        }
+    }
+
+    public void hitungSplineBezier() {
+        if (n <= 2) {
+            System.out.println("Interpolasi Spline Bezier membutuhkan minimal 3 titik.");
+            return;
+        }
+
+        int size = n - 2;
+        Matrix A = new Matrix(size, size);
+        Matrix bx = new Matrix(size, 1);
+        Matrix by = new Matrix(size, 1);
+
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+                if (i == j) A.setElmt(i, j, 4.0);
+                else if (Math.abs(i - j) == 1) A.setElmt(i, j, 1.0);
+                else A.setElmt(i, j, 0.0);
+            }
+        }
+
+        for (int i = 0; i < size; i++) {
+            bx.setElmt(i, 0, 6 * xData[i+1]);
+            by.setElmt(i, 0, 6 * yData[i+1]);
+        }
+        bx.setElmt(0, 0, bx.getELmt(0, 0) - xData[0]);
+        by.setElmt(0, 0, by.getELmt(0, 0) - yData[0]);
+        bx.setElmt(size - 1, 0, bx.getELmt(size - 1, 0) - xData[n-1]);
+        by.setElmt(size - 1, 0, by.getELmt(size - 1, 0) - yData[n-1]);
+
+        Spl splSolver = new Spl();
+        Matrix solX = solveCubicSplineSPL(splSolver, A, bx);
+        Matrix solY = solveCubicSplineSPL(splSolver, A, by);
+
+        System.out.println("\n--- HASIL INTERPOLASI SPLINE BEZIER KUBIK ---");
+        System.out.println("Titik-titik kontrol (B) yang ditemukan:");
+        System.out.printf("B_0 = (%.3f, %.3f)\n", xData[0], yData[0]);
+        for (int i = 0; i < size; i++) {
+            System.out.printf("B_%d = (%.3f, %.3f)\n", i + 1, solX.getELmt(i,0), solY.getELmt(i,0));
+        }
+        System.out.printf("B_%d = (%.3f, %.3f)\n", n - 1, xData[n-1], yData[n-1]);
+    }
+
+
+    private Matrix buatMatrixPolinom() {
+        Matrix matriks = new Matrix(n, n + 1);
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                matriks.setElmt(i, j, Math.pow(xData[i], j));
+            }
+            matriks.setElmt(i, n, yData[i]);
+        }
+        return matriks;
+    }
+
+    private String bangunPersamaanString(double[] koefisien) {
+        StringBuilder sb = new StringBuilder("P(x) = ");
+        boolean firstTerm = true;
+        for (int i = 0; i < koefisien.length; i++) {
+            double c = koefisien[i];
+            if (Math.abs(c) < 1e-9) continue;
+
+            if (!firstTerm) {
+                if (c > 0) sb.append(" + ");
+                else sb.append(" - ");
+            } else if (c < 0) {
+                sb.append("-");
+            }
+
+            double absC = Math.abs(c);
+            if (Math.abs(absC - 1.0) > 1e-9 || i == 0) {
+                sb.append(String.format("%.3f", absC));
+            }
+
+            if (i == 1) sb.append("x");
+            else if (i > 1) sb.append("x^").append(i);
+
+            firstTerm = false;
+        }
+        if (firstTerm) return "P(x) = 0.000";
+        return sb.toString();
+    }
+
+    private Matrix solveCubicSplineSPL(Spl solver, Matrix A, Matrix b) {
+        Matrix augmented = new Matrix(A.getRow(), A.getCol() + 1);
+        for(int i = 0; i < A.getRow(); i++){
+            for(int j = 0; j < A.getCol(); j++){
+                augmented.setElmt(i, j, A.getELmt(i, j));
+            }
+            augmented.setElmt(i, A.getCol(), b.getELmt(i, 0));
+        }
+
+        solver.gaussJordan(augmented);
+
+        Matrix solution = new Matrix(b.getRow(), 1);
+        for (int i = 0; i < b.getRow(); i++) {
+            solution.setElmt(i, 0, augmented.getELmt(i, b.getRow()));
+        }
+        return solution;
+    }
+}

@@ -100,8 +100,8 @@ public class InversSolver {
     }
 
 
-    private Matrix findInverseByAugment(Matrix A) {
-        System.out.println("\n--- MENCARI INVERS DENGAN METODE AUGMENTASI ---");
+    public Matrix findInverseByAugment(Matrix A) {
+        System.out.println("\n--- INVERS : METODE AUGMENTASI ---");
         int n = A.getRow();
         Matrix aug = new Matrix(n, 2 * n);
 
@@ -134,8 +134,8 @@ public class InversSolver {
         return inverse;
     }
 
-    private Matrix findInverseByAdjoin(Matrix A) {
-        System.out.println("\n--- INVERS DENGAN METODE ADJOIN ---");
+    public Matrix findInverseByAdjoin(Matrix A) {
+        System.out.println("\n--- INVERS : METODE ADJOIN ---");
         int n = A.getRow();
         Determinan detUtil = new Determinan();
 

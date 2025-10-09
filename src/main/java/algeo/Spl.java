@@ -55,7 +55,7 @@ public class Spl {
         for (int i = m.getRow() - 1; i >= 0; i--) {
             int prosesCol = -1;
             for (int j = 0; j < m.getCol() - 1; j++) {
-                if (m.getELmt(i, j) == 1.0) {
+                if (Math.abs(m.getELmt(i, j) - 1.0) < 1e-9) {
                     prosesCol = j;
                     break;
                 }
@@ -81,19 +81,23 @@ public class Spl {
         a = m.copyMatrixbuatCramer();
         System.out.println("Matriks A:");
         a.printMatrix();
-        System.out.println("\nDETERMINAN DARI MATRIKS A:");
         double detA = det.determinanAja(a);
-        System.out.println(detA);
-        System.out.println();
-        for (int i = 0; i < m.getCol()-1; i++) {
-            System.out.println("A" + (i + 1) + ": ");
-            Matrix temp = new Matrix(m.row,m.col-1);
-            temp = m.copyMatrixbuatCramer();
-            for (int j = 0; j < m.getRow(); j++) {
-                temp.setElmt(j,i,m.getELmt(j,m.getCol()-1));
+        if (detA != 0) {
+            System.out.println("\nDETERMINAN DARI MATRIKS A:");
+            System.out.printf("%.3f\n", detA);
+            System.out.println();
+            for (int i = 0; i < m.getCol() - 1; i++) {
+                System.out.println("A" + (i + 1) + ": ");
+                Matrix temp = new Matrix(m.row, m.col - 1);
+                temp = m.copyMatrixbuatCramer();
+                for (int j = 0; j < m.getRow(); j++) {
+                    temp.setElmt(j, i, m.getELmt(j, m.getCol() - 1));
+                }
+                temp.printMatrix();
+                System.out.printf("\nx" + (i + 1) + " = det(A" + (i + 1) + ")/det(A) = %.3f", det.determinanAja(temp) + "/%.3f", detA + " = %.3f", ((det.determinanAja(temp) / detA) + "\n"));
             }
-            temp.printMatrix();
-            System.out.print("\nx" + (i + 1) + " = det(A" + (i + 1) + ")/det(A) = " + det.determinanAja(temp) + "/" + detA + " = " + (det.determinanAja(temp) / detA + "\n"));
+        } else {
+            System.out.println("Determinan A = " + detA + " sehingga tidak dapat dicari menggunakan Kaidah Cramer. Silakan menggunakan metode lainnya");
         }
     }
 
@@ -151,7 +155,6 @@ public class Spl {
 
         } else {
             System.out.println("SPL memiliki banyak solusi:");
-            String[] params = {"s", "t", "r", "q", "p", "o", "n", "m", "l", "k"};
             String[] solutions = new String[numVars];
 
             int freeVarCount = numVars - pivotCount;
@@ -161,9 +164,10 @@ public class Spl {
             int freeVarCounter = 0;
             for(int i=0; i < numVars; i++){
                 if(!isPivotVar[i]){
-                    solutions[i] = params[freeVarCounter];
+                    String paramName = "s" + (freeVarCounter + 1);
+                    solutions[i] = paramName;
                     freeVarIndices[freeVarCounter] = i;
-                    freeVarParams[freeVarCounter] = params[freeVarCounter];
+                    freeVarParams[freeVarCounter] = paramName;
                     freeVarCounter++;
                 }
             }

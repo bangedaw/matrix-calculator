@@ -92,6 +92,53 @@ public class Matrix {
         }
     }
 
+    public Matrix(String filePath) {
+        List<String[]> lines = new ArrayList<>();
+        try {
+            File file = new File(filePath);
+            Scanner fileScanner = new Scanner(file);
+
+            while (fileScanner.hasNextLine()) {
+                String line = fileScanner.nextLine().trim();
+                if (!line.isEmpty()) {
+                    lines.add(line.split("\\s+")); // Pisahkan berdasarkan spasi
+                }
+            }
+            fileScanner.close();
+
+            if (lines.isEmpty()) {
+                // File kosong, buat matriks 0x0
+                this.row = 0;
+                this.col = 0;
+                this.matriks = new double[0][0];
+                System.out.println("Peringatan: File kosong atau tidak berisi data yang valid.");
+                return;
+            }
+
+            // Inisialisasi dimensi dan matriks
+            this.row = lines.size();
+            this.col = lines.get(0).length;
+            this.matriks = new double[this.row][this.col];
+
+            // Isi matriks dengan data dari file
+            for (int i = 0; i < this.row; i++) {
+                String[] values = lines.get(i);
+                for (int j = 0; j < this.col; j++) {
+                    if (j < values.length) {
+                        setElmt(i, j, parseInput(values[j]));
+                    }
+                }
+            }
+
+        } catch (FileNotFoundException e) {
+            System.out.println("\nError: File tidak ditemukan di path '" + filePath + "'");
+            // Buat matriks tidak valid jika file tidak ditemukan
+            this.row = 0;
+            this.col = 0;
+            this.matriks = new double[0][0];
+        }
+    }
+
     public int getRow() {
         return this.row;
     }
@@ -143,7 +190,7 @@ public class Matrix {
                 if (temp == -0.0){
                     temp = 0.0;
                 }
-                System.out.print(temp + " ");
+                System.out.printf("%.3f ", temp);
             }
             System.out.println();
         }
@@ -218,6 +265,15 @@ public class Matrix {
         }
     }
 
+    public void readMatrix(Scanner scanner) { // Tambahkan parameter di sini
+        for (int i = 0; i < getRow(); i++) {
+            for (int j = 0; j < getCol(); j++) {
+                String input = scanner.next();
+                setElmt(i, j, parseInput(input));
+            }
+        }
+    }
+
     public void tukerBaris(int i, int j) {
         i--;
         j--;
@@ -256,6 +312,7 @@ public class Matrix {
             n++;
         }
     }
+
 
     public int findNol(int baris, int kolom) { //baris pertama yang elemennya ga nol di sebuah kolom
         for (int i = baris; i < getRow(); i++) {

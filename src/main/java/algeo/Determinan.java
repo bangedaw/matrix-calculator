@@ -15,10 +15,11 @@ public class Determinan {
                 double det = 0;
                 for (int i = 0; i < m.getCol(); i++) {
                     Matrix temp = m.submatrix(0,i);
+                    double subDet = ekspansiKofaktor(temp);
                     if (Math.pow(-1,i) > 0){
-                        System.out.print("(" + m.getELmt(0,i) + "*" + ekspansiKofaktor(temp) + ")");
+                        System.out.printf("(%.3f * %.3f)", m.getELmt(0, i), subDet);
                     } else{
-                        System.out.print("(-(" + m.getELmt(0,i) + ")*" + ekspansiKofaktor(temp) + ")");
+                        System.out.printf("(-(%.3f) * %.3f)", m.getELmt(0, i), subDet);
                     }
                     det += Math.pow(-1,i) * m.getELmt(0,i) * ekspansiKofaktor(temp);
                     if (i != (m.getCol() - 1)){
@@ -91,7 +92,7 @@ public class Determinan {
             System.out.print(nTuker + " * ");
             for (int i = 0; i < m.getCol(); i++) {
                 hasil *= m.getELmt(i,i);
-                System.out.print(m.getELmt(i,i));
+                System.out.printf("%.3f", m.getELmt(i,i));
                 if (i != m.getCol() - 1){
                     System.out.print(" * ");
                 } else{

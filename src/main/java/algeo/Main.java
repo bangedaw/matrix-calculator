@@ -22,7 +22,6 @@ public class Main {
 
         System.out.print("Input pilihan anda (0-5): ");
     }
-
     public static Matrix getMatrixFromInput(Scanner scanner) {
         System.out.println("\n--- OPSI INPUT MATRIKS ---");
         System.out.println("1. Input Manual");
@@ -43,7 +42,16 @@ public class Main {
             int tempRow = scanner.nextInt();
             System.out.print("Masukkan jumlah kolom: ");
             int tempCol = scanner.nextInt();
-            scanner.nextLine(); // Membersihkan buffer
+            scanner.nextLine();
+
+            while (tempRow <= 0 || tempRow > 11 || tempCol <= 0 || tempCol > 11){
+                System.out.println("Error! Min 1 dan Max 11 untuk baris dan kolom!");
+                System.out.print("Masukkan jumlah baris: ");
+                tempRow = scanner.nextInt();
+                System.out.print("Masukkan jumlah kolom: ");
+                tempCol = scanner.nextInt();
+                scanner.nextLine();
+            }
 
             matriksHasil = new Matrix(tempRow, tempCol);
             System.out.println("Masukkan elemen matriks (dipisah spasi per elemen, enter per baris): ");
@@ -53,105 +61,197 @@ public class Main {
             System.out.print("Masukkan path file (contoh: test/spl1.txt): ");
             String filePath = scanner.nextLine();
             matriksHasil = new Matrix(filePath);
+            while (matriksHasil.getCol() <= 0 || matriksHasil.getCol() > 1001 || matriksHasil.getRow() <= 0 || matriksHasil.getRow() > 1001){
+                System.out.println("Error! Min 1 dan Max 1001 untuk baris dan kolom!");
+                System.out.print("Masukkan path file (contoh: test/spl1.txt): ");
+                filePath = scanner.nextLine();
+                matriksHasil = new Matrix(filePath);
+            }
         }
         return matriksHasil;
     }
 
     public static void splMenu(Scanner scanner) {
-        System.out.println("\n----- SISTEM PERSAMAAN LINIER -----");
-        System.out.println("Pilihan Metode:");
+        System.out.println("\n----- SPL -----");
+        System.out.println("Pilihan Menu:");
         System.out.println("1. Metode Eliminasi Gauss");
         System.out.println("2. Metode Eliminasi Gauss-Jordan");
         System.out.println("3. Metode Kaidah Cramer");
         System.out.println("4. Metode Matriks Balikan");
-        System.out.print("Input pilihan anda (1-4): ");
+        System.out.println("0. Main Menu");
 
+        System.out.print("Input pilihan anda (0-4): ");
         String option1 = scanner.nextLine();
+        while (!option1.equals("0") && !option1.equals("1") && !option1.equals("2") && !option1.equals("3") && !option1.equals("4")) {
+            System.out.println("ULANG! Input belum sesuai!");
+            System.out.print("Input pilihan anda (1-4): ");
+            option1 = scanner.nextLine();
+        }
+        if (option1.equals("0")) return;
 
         Matrix matriksSPL = getMatrixFromInput(scanner);
         if (!matriksSPL.isMatrixValid()) {
             System.out.println("Input matriks gagal, kembali ke menu utama.");
             return;
         }
-
         Spl opsiSpl = new Spl();
-        switch (option1) {
-            case "1" -> {
-                System.out.println("\n---- HASIL SPL: GAUSS ----\n");
-                opsiSpl.gauss(matriksSPL);
-                System.out.println("\nBentuk Matriks Final: ");
-                matriksSPL.printMatrix();
-                opsiSpl.printSPL(matriksSPL);
-            }
-            case "2" -> {
-                System.out.println("\n---- HASIL SPL: GAUSS-JORDAN ----\n");
-                opsiSpl.gaussJordan(matriksSPL);
-                System.out.println("\nBentuk Matriks Final: ");
-                matriksSPL.printMatrix();
-                opsiSpl.printSPL(matriksSPL);
-            }
-            case "3" -> {
-                System.out.println("\n---- HASIL SPL: KAIDAH CRAMER ----\n");
-                if (matriksSPL.getRow() != matriksSPL.getCol() - 1) {
-                    System.out.println("Error: Matriks koefisien harus persegi untuk Kaidah Cramer.");
-                    return;
+
+            // GAUSS
+            switch (option1) {
+                case "1" -> {
+                    System.out.println("\n---- SPL: GAUSS ----\n");
+                    opsiSpl.gauss(matriksSPL);
+                    System.out.println("\nBentuk Matriks Final: ");
+                    matriksSPL.printMatrix();
+                    opsiSpl.printSPL(matriksSPL);
                 }
-                opsiSpl.kaidahCramer(matriksSPL);
-            }
-            case "4" -> {
-                System.out.println("\n---- HASIL SPL: METODE MATRIKS BALIKAN ----\n");
-                if (matriksSPL.getRow() != matriksSPL.getCol() - 1) {
-                    System.out.println("Error: Matriks koefisien harus persegi untuk metode balikan.");
-                    return;
+                case "2" -> {
+                    System.out.println("---- SPL: GAUSS-JORDAN ----\n");
+                    opsiSpl.gaussJordan(matriksSPL);
+                    System.out.println("\nBentuk Matriks Final: ");
+                    matriksSPL.printMatrix();
+                    opsiSpl.printSPL(matriksSPL);
                 }
-                opsiSpl.invers(matriksSPL);
+                case "3" -> {
+                    System.out.println("---- SPL: KAIDAH CRAMER ----\n");
+                    if(matriksSPL.getRow() != matriksSPL.getCol() - 1) {
+                        System.out.println("SALAH! Metode Kaidah Cramer harus memiliki Row dan Col yang sama!");
+                        System.out.println("Untuk input manual, min 1 dan max 11x11. Untuk input file, min 1 dan max 1001");
+                        return;
+                    }
+                    opsiSpl.kaidahCramer(matriksSPL);
+                }
+                case "4" -> {
+                    System.out.println("---- SPL: MATRIKS BALIKAN ----\n");
+                    if (matriksSPL.getRow() != matriksSPL.getCol() - 1) {
+                        System.out.println("SALAH! Metode Matriks Balikan harus memiliki Row dan Col yang sama!");
+                        System.out.println("Untuk input manual, min 1 dan max 11x11. Untuk input file, min 1 dan max 1001");
+                        return;
+                    }
+                    opsiSpl.invers(matriksSPL);
+
+                }
             }
-            default -> System.out.println("Pilihan tidak valid.");
         }
-    }
+
 
     public static void determinanMenu(Scanner scanner) {
-        System.out.println("\n----- DETERMINAN -----");
-        System.out.println("Pilihan Metode:");
+        System.out.println("----- DETERMINAN -----");
+        System.out.println("Pilihan Menu:");
         System.out.println("1. Metode Ekspansi Kofaktor");
         System.out.println("2. Metode Reduksi Baris (OBE)");
-        System.out.print("Input pilihan anda (1-2): ");
+        System.out.println("0. Main Menu");
+
+        System.out.print("Input pilihan anda (0-2): ");
         String option1 = scanner.nextLine();
+        while (!option1.equals("0") && !option1.equals("1") && !option1.equals("2")) {
+            System.out.println("ULANG! Input belum sesuai!");
+            System.out.print("Input pilihan anda (0-2): ");
+            option1 = scanner.nextLine();
+        }
 
         Matrix matriksDet = getMatrixFromInput(scanner);
+        if (option1.equals("0")) return;
         if (!matriksDet.isMatrixValid()) {
             System.out.println("Input matriks gagal, kembali ke menu utama.");
             return;
         }
-
         if (matriksDet.getRow() != matriksDet.getCol()){
-            System.out.println("Error: Matriks harus persegi untuk dihitung determinannya.");
+            System.out.println("Matriks harus persegi!");
             return;
         }
 
         Determinan det = new Determinan();
-        double hasilDet;
+
         if (option1.equals("1")) {
-            System.out.println("\n---- HASIL DETERMINAN: EKSPANSI KOFAKTOR ----\n");
-            System.out.println("Langkah-langkah Ekspansi Kofaktor (baris ke-1):");
-            hasilDet = det.ekspansiKofaktor(matriksDet);
-            System.out.printf("\nHasil akhir determinan: %.3f\n", hasilDet);
+            System.out.println("\n---- DETERMINAN: EKSPANSI KOFAKTOR ----\n");
+            System.out.println("Ekspansi Kofaktor secara baris ke-1");
+            System.out.printf("\n\nHasil dari determinan: %.3f\n", det.ekspansiKofaktor(matriksDet));
         } else if (option1.equals("2")){
-            System.out.println("\n---- HASIL DETERMINAN: REDUKSI BARIS ----\n");
-            hasilDet = det.reduksiBaris(matriksDet);
-            System.out.printf("\nHasil akhir determinan: %.3f\n", hasilDet);
-        } else {
-            System.out.println("Pilihan tidak valid.");
+            System.out.println("\n---- DETERMINAN: REDUKSI BARIS OBE ----\n");
+            System.out.printf("\n\nHasil dari determinan: %.3f\n", det.reduksiBaris(matriksDet));
         }
+
     }
 
     public static void inversMenu(Scanner scanner){
-        System.out.println("\n----- MATRIKS BALIKAN -----");
-        Matrix matriksInvers = getMatrixFromInput(scanner);
+        System.out.println("----- MATRIKS BALIKAN -----");
 
-        // Objek InversSolver akan menangani validasi selanjutnya
-        InversSolver solver = new InversSolver();
-        solver.findInverseMenu(matriksInvers);
+        System.out.println("\nPilihan Menu:");
+        System.out.println("1. Metode Augmentasi (Reduksi Baris)");
+        System.out.println("2. Metode Adjoin");
+        System.out.println("0. Main Menu");
+        System.out.print("Input pilihan Anda (0-2): ");
+        String choice = scanner.next();
+        scanner.nextLine();
+        Matrix matriksInvers = getMatrixFromInput(scanner);
+        InversSolver opsiInvers = new InversSolver();
+        while (!choice.equals("0") && !choice.equals("1") && !choice.equals("2")){
+            System.out.println("ULANG! Input belum sesuai!");
+            System.out.print("Input pilihan anda (0-2): ");
+            choice = scanner.next();
+        }
+        Matrix inverseMatrix = null;
+        if (choice.equals("0")) return;
+
+        if (!matriksInvers.isMatrixValid()){
+            System.out.println("\nMatriks tidak valid!");
+            return;
+        }
+        if (matriksInvers.getRow() != matriksInvers.getCol()) {
+            System.out.println("\nError: Matriks harus persegi untuk memiliki balikan.");
+            return;
+        }
+
+        if (choice.equals("1")) {
+            inverseMatrix = opsiInvers.findInverseByAugment(matriksInvers);
+        } else {
+            inverseMatrix = opsiInvers.findInverseByAdjoin(matriksInvers);
+        }
+
+        // Tampilkan hasil akhir
+        if (inverseMatrix == null) {
+            System.out.println("\nMatriks input adalah matriks singular (determinan = 0), sehingga tidak memiliki balikan.");
+        } else {
+            System.out.println("\n---- HASIL AKHIR MATRIKS BALIKAN ----");
+            inverseMatrix.printMatrix();
+        }
+    }
+
+    public static void runInterpolasiMenu(Scanner scanner) {
+        System.out.println("\n----- INTERPOLASI -----");
+        System.out.println("Pastikan data anda hanya memiliki 2 kolom (x dan y).");
+
+        Matrix pointsMatrix = getMatrixFromInput(scanner);
+        if (!pointsMatrix.isMatrixValid()) {
+            System.out.println("Input titik gagal, kembali ke menu utama.");
+            return;
+        }
+
+        Interpolasi opsiInterpolasi = new Interpolasi();
+
+        boolean valid = opsiInterpolasi.setDataFromMatrix(pointsMatrix);
+
+        if (valid) {
+            System.out.println("\nPilihan Menu:");
+            System.out.println("1. Interpolasi Polinomial");
+            System.out.println("2. Interpolasi Spline Bezier Kubik");
+            System.out.println("0. Main Menu");
+            System.out.print("Pilih metode (0-2): ");
+            String option = scanner.nextLine();
+            while (!option.equals("0") && !option.equals("1") && !option.equals("2")){
+                System.out.println("ULANG! Input belum sesuai!");
+                System.out.print("Input pilihan anda (0-2): ");
+                option = scanner.next();
+            }
+            if (option.equals("0")) return;
+
+            if (option.equals("1")) {
+                opsiInterpolasi.hitungPolinomial(scanner);
+            } else{
+                opsiInterpolasi.hitungSplineBezier();
+            }
+        }
     }
 
     public static void regresiMenu(Scanner scanner) {
@@ -165,9 +265,9 @@ public class Main {
 
         System.out.print("Masukkan derajat polinomial yang diinginkan: ");
         int degree = scanner.nextInt();
-        scanner.nextLine(); // Membersihkan buffer
+        scanner.nextLine();
 
-        RegressionSolver regSolver = new RegressionSolver();
+        Regresi regSolver = new Regresi();
         regSolver.solve(dataMatrix, degree);
     }
 
@@ -176,20 +276,46 @@ public class Main {
         while (true) {
             mainMenu();
             String optionInput = scanner.nextLine();
-
+            while (!optionInput.equals("0") && !optionInput.equals("1") && !optionInput.equals("2") && !optionInput.equals("3") && !optionInput.equals("4") && !optionInput.equals("5")) {
+                System.out.println("\nULANG! Input belum sesuai!");
+                System.out.print("Input pilihan anda (0-5): ");
+                optionInput = scanner.nextLine();
+            }
             if (optionInput.equals("0")){
-                System.out.println("\nTerima kasih telah menggunakan program ini! Sampai jumpa!");
+                System.out.println("\nMakasih yak! Assalamualaikum\n");
+                System.out.println(" ██████╗██╗   ██╗██╗  ██╗██╗   ██╗██████╗      █████╗ ██████╗ ███████╗███████╗\n" +
+                        "██╔════╝██║   ██║██║ ██╔╝██║   ██║██╔══██╗    ██╔══██╗██╔══██╗██╔════╝██╔════╝\n" +
+                        "██║     ██║   ██║█████╔╝ ██║   ██║██████╔╝    ███████║██████╔╝█████╗  ███████╗\n" +
+                        "██║     ██║   ██║██╔═██╗ ██║   ██║██╔═══╝     ██╔══██║██╔══██╗██╔══╝  ╚════██║\n" +
+                        "╚██████╗╚██████╔╝██║  ██╗╚██████╔╝██║         ██║  ██║██║  ██║███████╗███████║\n" +
+                        " ╚═════╝ ╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ╚═╝         ╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚══════╝\n" +
+                        "                                                                              ");
                 break;
             }
+                switch (optionInput) {
 
-            switch (optionInput) {
-                case "1" -> splMenu(scanner);
-                case "2" -> determinanMenu(scanner);
-                case "3" -> inversMenu(scanner);
-//                 case "4" -> interpolasiMenu(scanner);
-                 case "5" -> regresiMenu(scanner);
-                default -> System.out.println("\nULANG! Input belum sesuai!");
+                    // SPL
+                    case "1":
+                        splMenu(scanner);
+                        break;
+                    case "2":
+                        determinanMenu(scanner);
+                        break;
+                    case "3":
+                        inversMenu(scanner);
+                        break;
+                    case "4":
+                        runInterpolasiMenu(scanner);
+                        break;
+                    case "5":
+                        regresiMenu(scanner);
+                        break;
+                }
             }
+//        1 3 −2 0 2 0 0
+//        0 0 1 2 0 3 1
+//        0 0 0 0 0 1 1/3
+//        0 0 0 0 0 0 0
         }
+
     }
-}
