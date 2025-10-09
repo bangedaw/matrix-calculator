@@ -96,43 +96,43 @@ public class Main {
         }
         Spl opsiSpl = new Spl();
 
-            // GAUSS
-            switch (option1) {
-                case "1" -> {
-                    System.out.println("\n---- SPL: GAUSS ----\n");
-                    opsiSpl.gauss(matriksSPL);
-                    System.out.println("\nBentuk Matriks Final: ");
-                    matriksSPL.printMatrix();
-                    opsiSpl.printSPL(matriksSPL);
+        // GAUSS
+        switch (option1) {
+            case "1" -> {
+                System.out.println("\n---- SPL: GAUSS ----\n");
+                opsiSpl.gauss(matriksSPL);
+                System.out.println("\nBentuk Matriks Final: ");
+                matriksSPL.printMatrix();
+                opsiSpl.printSPL(matriksSPL);
+            }
+            case "2" -> {
+                System.out.println("---- SPL: GAUSS-JORDAN ----\n");
+                opsiSpl.gaussJordan(matriksSPL);
+                System.out.println("\nBentuk Matriks Final: ");
+                matriksSPL.printMatrix();
+                opsiSpl.printSPL(matriksSPL);
+            }
+            case "3" -> {
+                System.out.println("---- SPL: KAIDAH CRAMER ----\n");
+                if(matriksSPL.getRow() != matriksSPL.getCol() - 1) {
+                    System.out.println("SALAH! Metode Kaidah Cramer harus memiliki Row dan Col yang sama!");
+                    System.out.println("Untuk input manual, min 1 dan max 11x11. Untuk input file, min 1 dan max 1001");
+                    return;
                 }
-                case "2" -> {
-                    System.out.println("---- SPL: GAUSS-JORDAN ----\n");
-                    opsiSpl.gaussJordan(matriksSPL);
-                    System.out.println("\nBentuk Matriks Final: ");
-                    matriksSPL.printMatrix();
-                    opsiSpl.printSPL(matriksSPL);
+                opsiSpl.kaidahCramer(matriksSPL);
+            }
+            case "4" -> {
+                System.out.println("---- SPL: MATRIKS BALIKAN ----\n");
+                if (matriksSPL.getRow() != matriksSPL.getCol() - 1) {
+                    System.out.println("SALAH! Metode Matriks Balikan harus memiliki Row dan Col yang sama!");
+                    System.out.println("Untuk input manual, min 1 dan max 11x11. Untuk input file, min 1 dan max 1001");
+                    return;
                 }
-                case "3" -> {
-                    System.out.println("---- SPL: KAIDAH CRAMER ----\n");
-                    if(matriksSPL.getRow() != matriksSPL.getCol() - 1) {
-                        System.out.println("SALAH! Metode Kaidah Cramer harus memiliki Row dan Col yang sama!");
-                        System.out.println("Untuk input manual, min 1 dan max 11x11. Untuk input file, min 1 dan max 1001");
-                        return;
-                    }
-                    opsiSpl.kaidahCramer(matriksSPL);
-                }
-                case "4" -> {
-                    System.out.println("---- SPL: MATRIKS BALIKAN ----\n");
-                    if (matriksSPL.getRow() != matriksSPL.getCol() - 1) {
-                        System.out.println("SALAH! Metode Matriks Balikan harus memiliki Row dan Col yang sama!");
-                        System.out.println("Untuk input manual, min 1 dan max 11x11. Untuk input file, min 1 dan max 1001");
-                        return;
-                    }
-                    opsiSpl.invers(matriksSPL);
+                opsiSpl.invers(matriksSPL);
 
-                }
             }
         }
+    }
 
 
     public static void determinanMenu(Scanner scanner) {
@@ -292,30 +292,30 @@ public class Main {
                         "                                                                              ");
                 break;
             }
-                switch (optionInput) {
+            switch (optionInput) {
 
-                    // SPL
-                    case "1":
-                        splMenu(scanner);
-                        break;
-                    case "2":
-                        determinanMenu(scanner);
-                        break;
-                    case "3":
-                        inversMenu(scanner);
-                        break;
-                    case "4":
-                        runInterpolasiMenu(scanner);
-                        break;
-                    case "5":
-                        regresiMenu(scanner);
-                        break;
-                }
+                // SPL
+                case "1":
+                    splMenu(scanner);
+                    break;
+                case "2":
+                    determinanMenu(scanner);
+                    break;
+                case "3":
+                    inversMenu(scanner);
+                    break;
+                case "4":
+                    runInterpolasiMenu(scanner);
+                    break;
+                case "5":
+                    regresiMenu(scanner);
+                    break;
             }
+        }
 //        1 3 −2 0 2 0 0
 //        0 0 1 2 0 3 1
 //        0 0 0 0 0 1 1/3
 //        0 0 0 0 0 0 0
-        }
-
     }
+
+}
