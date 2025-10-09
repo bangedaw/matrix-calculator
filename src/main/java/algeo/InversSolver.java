@@ -172,4 +172,33 @@ public class InversSolver {
         }
         return inverse;
     }
+
+    public String solveWithInverseSilent(Matrix augmentedMatrix) {
+        int n = augmentedMatrix.getRow();
+        if (n != augmentedMatrix.getCol() - 1) {
+            return "Error: Matriks koefisien A harus persegi.";
+        }
+
+        Matrix A = new Matrix(n, n);
+        Matrix b = new Matrix(n, 1);
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                A.setElmt(i, j, augmentedMatrix.getELmt(i, j));
+            }
+            b.setElmt(i, 0, augmentedMatrix.getELmt(i, n));
+        }
+
+        Matrix inverseA = Invers.inverse(A);
+
+        if (inverseA == null) {
+            return "Matriks A adalah matriks singular, solusi tidak dapat ditemukan.";
+        }
+
+        Matrix x = inverseA.multiply(b);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < x.getRow(); i++) {
+            sb.append(String.format("x%d = %.3f\n", (i + 1), x.getELmt(i, 0)));
+        }
+        return sb.toString().trim();
+    }
 }

@@ -334,4 +334,25 @@ public class Matrix {
         return result;
     }
 
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < getRow(); i++) {
+            for (int j = 0; j < getCol(); j++) {
+                double temp = getELmt(i, j);
+                if (temp == -0.0) {
+                    temp = 0.0;
+                }
+                sb.append(String.format("%.3f", temp));
+                if (j < getCol() - 1) {
+                    sb.append(" ");
+                }
+            }
+            if (i < getRow() - 1) {
+                sb.append("\n");
+            }
+        }
+        return sb.toString();
+    }
+
 }
