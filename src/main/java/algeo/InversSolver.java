@@ -101,7 +101,7 @@ public class InversSolver {
 
 
     public Matrix findInverseByAugment(Matrix A) {
-        System.out.println("\n--- INVERS : METODE AUGMENTASI ---");
+        System.out.println("\n--- INVERS : METODE AUGMENTASI (Reduksi Baris) ---");
         int n = A.getRow();
         Matrix aug = new Matrix(n, 2 * n);
 
