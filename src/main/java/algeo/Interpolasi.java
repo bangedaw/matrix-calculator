@@ -7,9 +7,6 @@ public class Interpolasi {
     double[] xData;
     double[] yData;
 
-    public Interpolasi() {
-        // Konstruktor sekarang kosong
-    }
 
     public boolean setDataFromMatrix(Matrix pointsMatrix) {
         if (!pointsMatrix.isMatrixValid() || pointsMatrix.getCol() != 2) {

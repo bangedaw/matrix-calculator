@@ -71,6 +71,52 @@ public class Main {
         return matriksHasil;
     }
 
+    public static Matrix getPointFromInput(Scanner scanner) {
+        System.out.println("\n--- OPSI INPUT Point ---");
+        System.out.println("1. Input Manual");
+        System.out.println("2. Dari File (.txt)");
+        System.out.print("Input pilihan anda (1-2): ");
+
+        String option = scanner.nextLine();
+        while (!option.equals("1") && !option.equals("2")) {
+            System.out.println("ULANG! Input belum sesuai!");
+            System.out.print("Input pilihan anda (1-2): ");
+            option = scanner.nextLine();
+        }
+
+        Matrix matriksHasil;
+        if (option.equals("1")) {
+            // Logika Input Manual
+            System.out.print("Masukkan jumlah baris atau banyaknya titik: ");
+            int tempRow = scanner.nextInt();
+            scanner.nextLine();
+
+            while (tempRow <= 0 || tempRow > 11){
+                System.out.println("Error! Min 1 dan Max 11 untuk banyaknya titik");
+                System.out.print("Masukkan jumlah baris atau banyaknya titik: ");
+                tempRow = scanner.nextInt();
+                scanner.nextLine();
+            }
+
+            matriksHasil = new Matrix(tempRow, 2);
+            System.out.println("Masukkan titik (x y, enter per baris): ");
+            matriksHasil.readMatrix();
+        } else {
+            // Logika Input dari File
+            System.out.print("Masukkan path file (contoh: test/spl1.txt): ");
+            String filePath = scanner.nextLine();
+            matriksHasil = new Matrix(filePath);
+            while (matriksHasil.getCol() != 2 || matriksHasil.getRow() <= 0 || matriksHasil.getRow() > 1001){
+                System.out.println("Error! Min 1 dan Max 1001 untuk banyaknya titik dan formatnya harus x y yang dipisah spasi!");
+                System.out.print("Masukkan path file (contoh: test/spl1.txt): ");
+                filePath = scanner.nextLine();
+                matriksHasil = new Matrix(filePath);
+            }
+        }
+        return matriksHasil;
+    }
+
+
     public static void splMenu(Scanner scanner) {
         System.out.println("\n----- SPL -----");
         System.out.println("Pilihan Menu:");
@@ -221,8 +267,19 @@ public class Main {
     public static void runInterpolasiMenu(Scanner scanner) {
         System.out.println("\n----- INTERPOLASI -----");
         System.out.println("Pastikan data anda hanya memiliki 2 kolom (x dan y).");
-
-        Matrix pointsMatrix = getMatrixFromInput(scanner);
+        System.out.println("\nPilihan Menu:");
+        System.out.println("1. Interpolasi Polinomial");
+        System.out.println("2. Interpolasi Spline Bezier Kubik");
+        System.out.println("0. Main Menu");
+        System.out.print("Pilih metode (0-2): ");
+        String option = scanner.nextLine();
+        while (!option.equals("0") && !option.equals("1") && !option.equals("2")){
+            System.out.println("ULANG! Input belum sesuai!");
+            System.out.print("Input pilihan anda (0-2): ");
+            option = scanner.next();
+        }
+        if (option.equals("0")) return;
+        Matrix pointsMatrix = getPointFromInput(scanner);
         if (!pointsMatrix.isMatrixValid()) {
             System.out.println("Input titik gagal, kembali ke menu utama.");
             return;
@@ -233,18 +290,6 @@ public class Main {
         boolean valid = opsiInterpolasi.setDataFromMatrix(pointsMatrix);
 
         if (valid) {
-            System.out.println("\nPilihan Menu:");
-            System.out.println("1. Interpolasi Polinomial");
-            System.out.println("2. Interpolasi Spline Bezier Kubik");
-            System.out.println("0. Main Menu");
-            System.out.print("Pilih metode (0-2): ");
-            String option = scanner.nextLine();
-            while (!option.equals("0") && !option.equals("1") && !option.equals("2")){
-                System.out.println("ULANG! Input belum sesuai!");
-                System.out.print("Input pilihan anda (0-2): ");
-                option = scanner.next();
-            }
-            if (option.equals("0")) return;
 
             if (option.equals("1")) {
                 opsiInterpolasi.hitungPolinomial(scanner);
