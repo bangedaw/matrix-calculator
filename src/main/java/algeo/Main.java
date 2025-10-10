@@ -234,10 +234,10 @@ public class Main {
             System.out.print("Input pilihan anda (0-2): ");
             choice = scanner.next();
         }
+        if (choice.equals("0")) return;
         Matrix inverseMatrix = null;
         scanner.nextLine();
         Matrix matriksInvers = getMatrixFromInput(scanner);
-        if (choice.equals("0")) return;
 
         if (!matriksInvers.isMatrixValid()){
             System.out.println("\nMatriks tidak valid!");
@@ -300,7 +300,15 @@ public class Main {
 
     public static void regresiMenu(Scanner scanner) {
         System.out.println("\n----- REGRESI POLINOMIAL BERGANDA -----");
+        System.out.println("Yakin ingin menlanjutkan Regresi Polinomial Berganda? (y/n)");
+        String choice = scanner.next();
 
+        while (!choice.equals("y") && !choice.equals("n")){
+            System.out.println("Input salah! Harus y/n!");
+            System.out.println("Yakin ingin menlanjutkan Regresi Polinomial Berganda? (y/n)");
+            choice = scanner.next();
+        }
+        
         Matrix dataMatrix = getMatrixFromInput(scanner);
         if (!dataMatrix.isMatrixValid() || dataMatrix.getRow() == 0) {
             System.out.println("Input data gagal, kembali ke menu utama.");
