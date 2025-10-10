@@ -68,6 +68,9 @@ mvn exec:java
 ```bash
 mvn clean javafx:run
 ```
+
+### Alur Program
+Program akan memunculkan menu utama. Kemudian user dapat memilih penyelesaian yang ia inginkan. Setelah itu user akan memilih metode dari penyelesaian tersebut. Lalu user dapat memilih bagaimana ia dapat menaruh matriksnya (input manual atau dari file). Setelah itu proses akan dilakukan dan hasil pun akan keluar!
 ## Using the program as a library
 
 Copy .jar file yang ada dalam `target` file (dari menjalankan `mvn clean compile`) ke `bin` untuk submission, .jar ini dapat digunakan pada project lain.
