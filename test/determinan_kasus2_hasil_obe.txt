@@ -1,0 +1,10 @@
+Metode: Metode Reduksi Baris (OBE)
+
+Input:
+1,000 0,500 0,333 0,250
+0,500 0,333 0,250 0,200
+0,333 0,250 0,200 0,167
+0,250 0,200 0,167 0,143
+
+Hasil Akhir:
+Determinan = 0,000

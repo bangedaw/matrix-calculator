@@ -1,0 +1,10 @@
+Metode Penyelesaian: MATRIKS BALIKAN
+
+Input Matriks:
+1,000 1,000 -1,000 -1,000 1,000
+2,000 5,000 -7,000 -5,000 -2,000
+2,000 -1,000 1,000 3,000 4,000
+5,000 2,000 -4,000 2,000 6,000
+
+Hasil SPL:
+SPL tidak memiliki solusi unik (bisa banyak solusi atau tidak ada solusi).
