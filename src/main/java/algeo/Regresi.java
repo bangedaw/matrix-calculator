@@ -6,7 +6,7 @@ import java.util.Scanner;
 
 public class Regresi {
 
-    private List<int[]> termCombinations; // Menyimpan kombinasi suku (misal: x1^2*x2)
+    private List<int[]> termCombinations; // suku kyk x1^2*x2
 
     public void solve(Matrix data, int degree) {
         if (!data.isMatrixValid() || data.getRow() == 0) {
@@ -14,9 +14,8 @@ public class Regresi {
             return;
         }
 
-        // 1. Pisahkan data X dan vektor y
         int n = data.getRow(); // Jumlah titik data
-        int k = data.getCol() - 1; // Jumlah variabel independen (x)
+        int k = data.getCol() - 1; // Jumlah x
         Matrix xData = new Matrix(n, k);
         Matrix yVector = new Matrix(n, 1);
 
@@ -27,19 +26,15 @@ public class Regresi {
             yVector.setElmt(i, 0, data.getELmt(i, k));
         }
 
-        // 2. Bangun matriks desain (X) berdasarkan data dan derajat
         System.out.println("\n1. Membangun matriks desain (X)...");
         Matrix designMatrix = buildDesignMatrix(xData, degree);
-        // designMatrix.printMatrix(); // Uncomment untuk debug
 
-        // 3. Hitung koefisien beta (β) menggunakan Normal Equation: β = (X^T * X)^-1 * X^T * y
+        //β = (X^T * X)^-1 * X^T * y
         System.out.println("2. Menghitung koefisien β menggunakan Normal Equation...");
         Matrix Xt = designMatrix.transpose();
         Matrix XtX = Xt.multiply(designMatrix);
         Matrix XtY = Xt.multiply(yVector);
 
-        // Cari invers dari (X^T * X)
-        // Kita gunakan Invers.inverse() yang statis karena tidak perlu menampilkan langkahnya
         Matrix XtX_inv = Invers.inverse(XtX);
 
         if (XtX_inv == null) {
@@ -52,32 +47,26 @@ public class Regresi {
 
         System.out.println("   Vektor koefisien β berhasil dihitung.");
 
-        // 4. Tampilkan persamaan regresi
         System.out.println("\n--- PERSAMAAN REGRESI ---");
         displayEquation(beta, k);
 
-        // 5. Mulai sesi prediksi
         System.out.println("\n--- SESI PREDIKSI ---");
         predict(beta, k);
     }
 
-    /**
-     * Membangun matriks desain (X) yang berisi nilai dari setiap suku polinomial
-     * untuk setiap titik data.
-     */
+
     private Matrix buildDesignMatrix(Matrix xData, int degree) {
         int n = xData.getRow(); // jumlah data
         int k = xData.getCol(); // jumlah variabel x
 
-        // Hasilkan semua kombinasi eksponen untuk suku-suku polinomial
         this.termCombinations = new ArrayList<>();
         generateTermCombinations(new int[k], 0, degree);
 
-        int p = termCombinations.size(); // Jumlah total suku (termasuk konstanta)
+        int p = termCombinations.size(); // total suku
         Matrix designMatrix = new Matrix(n, p);
 
-        for (int i = 0; i < n; i++) { // Untuk setiap baris data
-            for (int j = 0; j < p; j++) { // Untuk setiap suku
+        for (int i = 0; i < n; i++) { // baris
+            for (int j = 0; j < p; j++) { // suku
                 int[] exponents = termCombinations.get(j);
                 double termValue = 1.0;
                 for (int var = 0; var < k; var++) {
@@ -89,10 +78,6 @@ public class Regresi {
         return designMatrix;
     }
 
-    /**
-     * Fungsi rekursif untuk menghasilkan semua kombinasi eksponen e1, e2, ...
-     * sedemikian sehingga e1 + e2 + ... <= degree.
-     */
     private void generateTermCombinations(int[] currentExponents, int varIndex, int remainingDegree) {
         if (varIndex == currentExponents.length) {
             if (remainingDegree >= 0) {
@@ -107,18 +92,15 @@ public class Regresi {
         }
     }
 
-    /**
-     * Menampilkan persamaan regresi dalam format yang mudah dibaca.
-     */
     private void displayEquation(Matrix beta, int k) {
         StringBuilder sb = new StringBuilder("y = ");
         boolean firstTerm = true;
 
         for (int i = 0; i < beta.getRow(); i++) {
             double coeff = beta.getELmt(i, 0);
-            if (Math.abs(coeff) < 1e-9) continue; // Abaikan suku dengan koefisien mendekati nol
+            if (Math.abs(coeff) < 1e-9) continue; // kalo 0 diabaikan
 
-            // Atur tanda '+' atau '-'
+            // buat inian + ato - nya
             if (!firstTerm) {
                 if (coeff > 0) sb.append(" + ");
                 else sb.append(" - ");
@@ -128,7 +110,6 @@ public class Regresi {
 
             sb.append(String.format("%.3f", Math.abs(coeff)));
 
-            // Tambahkan variabel
             int[] exponents = termCombinations.get(i);
             for (int j = 0; j < k; j++) {
                 if (exponents[j] > 0) {
@@ -143,10 +124,6 @@ public class Regresi {
         System.out.println(sb.toString());
     }
 
-    /**
-     * Memulai loop interaktif untuk memungkinkan pengguna memprediksi nilai y
-     * dari nilai x yang baru.
-     */
     private void predict(Matrix beta, int k) {
         Scanner scanner = new Scanner(System.in);
         while (true) {

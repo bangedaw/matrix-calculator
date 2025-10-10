@@ -195,9 +195,8 @@ public class Main {
             System.out.print("Input pilihan anda (0-2): ");
             option1 = scanner.nextLine();
         }
-
-        Matrix matriksDet = getMatrixFromInput(scanner);
         if (option1.equals("0")) return;
+        Matrix matriksDet = getMatrixFromInput(scanner);
         if (!matriksDet.isMatrixValid()) {
             System.out.println("Input matriks gagal, kembali ke menu utama.");
             return;
@@ -229,8 +228,6 @@ public class Main {
         System.out.println("0. Main Menu");
         System.out.print("Input pilihan Anda (0-2): ");
         String choice = scanner.next();
-        scanner.nextLine();
-        Matrix matriksInvers = getMatrixFromInput(scanner);
         InversSolver opsiInvers = new InversSolver();
         while (!choice.equals("0") && !choice.equals("1") && !choice.equals("2")){
             System.out.println("ULANG! Input belum sesuai!");
@@ -238,6 +235,8 @@ public class Main {
             choice = scanner.next();
         }
         Matrix inverseMatrix = null;
+        scanner.nextLine();
+        Matrix matriksInvers = getMatrixFromInput(scanner);
         if (choice.equals("0")) return;
 
         if (!matriksInvers.isMatrixValid()){
