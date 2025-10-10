@@ -30,18 +30,27 @@ public class FileSaver {
         }
     }
 
-    public static void saveTextToFileCLI(String filename, String content) {
-        if (filename == null || filename.trim().isEmpty()) {
-            System.out.println("\nERROR: Nama file tidak boleh kosong.");
+    public static void saveTextToFileCLI(String filePath, String content) {
+        if (filePath == null || filePath.trim().isEmpty()) {
+            System.out.println("\nERROR: Nama file atau path tidak boleh kosong.");
             return;
         }
 
-        try (FileWriter fileWriter = new FileWriter(filename)) {
-            fileWriter.write(content);
-            File file = new File(filename);
-            System.out.println("\nBERHASIL: Hasil telah disimpan ke file:\n" + file.getAbsolutePath());
+        try {
+            File file = new File(filePath);
+            File parentDir = file.getParentFile();
+
+            if (parentDir != null && !parentDir.exists()) {
+                parentDir.mkdirs();
+            }
+            try (FileWriter fileWriter = new FileWriter(file)) {
+                fileWriter.write(content);
+                System.out.println("\nBERHASIL: Hasil telah disimpan ke file:\n" + file.getAbsolutePath());
+            }
+
         } catch (IOException ex) {
             System.out.println("\nERROR: Gagal menyimpan file: " + ex.getMessage());
         }
     }
+
 }

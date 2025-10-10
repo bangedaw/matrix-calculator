@@ -125,7 +125,7 @@ public class Main {
         }
 
         if (choice.equalsIgnoreCase("y")) {
-            System.out.print("Masukkan nama file (contoh: hasil.txt): ");
+            System.out.print("Masukkan path dan nama file (contoh: hasil/output.txt atau C:\\Users\\...\\output.txt): ");
             String filename = scanner.nextLine();
 
             FileSaver.saveTextToFileCLI(filename, contentToSave);

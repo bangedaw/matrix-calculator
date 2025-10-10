@@ -129,7 +129,7 @@ public class Spl {
             }
             if (isRowZero && Math.abs(m.getELmt(i, m.getCol() - 1)) > 1e-9) {
                 result.append("SPL tidak memiliki solusi (inkonsisten).");
-                return result.toString();
+                return result.toString().trim();
             }
         }
 
@@ -153,6 +153,7 @@ public class Spl {
         }
 
         if (pivotCount == numVars) {
+
             result.append("SPL punya solusi unik:\n");
             double[] solutions = new double[numVars];
             for (int i = m.getRow() - 1; i >= 0; i--) {
@@ -172,49 +173,70 @@ public class Spl {
         } else {
             result.append("SPL memiliki banyak solusi:\n");
 
-            String[] solutions = new String[numVars];
-            int paramCount = 1;
+            int freeVarCount = numVars - pivotCount;
+            String[] paramNames = new String[freeVarCount];
+            int[] freeVarIndices = new int[freeVarCount];
+            int paramIdx = 0;
             for (int i = 0; i < numVars; i++) {
                 if (!isPivotVar[i]) {
-                    solutions[i] = "s" + paramCount++;
+                    freeVarIndices[paramIdx] = i;
+                    paramNames[paramIdx] = "s" + (paramIdx + 1);
+                    paramIdx++;
                 }
             }
 
-            for (int i = m.getRow() - 1; i >= 0; i--) {
-                if (pivotColInRow[i] == -1) continue;
+            double[][] solutionExpressions = new double[numVars][freeVarCount + 1];
+            for (int i = 0; i < freeVarCount; i++) {
+                solutionExpressions[freeVarIndices[i]][i + 1] = 1.0;
+            }
 
-                int pivotVarIndex = pivotColInRow[i];
+
+            for (int i = m.getRow() - 1; i >= 0; i--) {
+                if (pivotColInRow[i] != -1) {
+                    int pivotVar = pivotColInRow[i];
+                    double pivotCoeff = m.getELmt(i, pivotVar);
+
+
+                    solutionExpressions[pivotVar][0] = m.getELmt(i, numVars) / pivotCoeff;
+
+
+                    for (int j = pivotVar + 1; j < numVars; j++) {
+                        double coeffInEq = m.getELmt(i, j) / pivotCoeff;
+                        solutionExpressions[pivotVar][0] -= coeffInEq * solutionExpressions[j][0];
+
+                        for (int k = 0; k < freeVarCount; k++) {
+                            solutionExpressions[pivotVar][k + 1] -= coeffInEq * solutionExpressions[j][k + 1];
+                        }
+                    }
+                }
+            }
+
+            for (int i = 0; i < numVars; i++) {
+                result.append(String.format("x%d = ", i + 1));
                 StringBuilder sb = new StringBuilder();
                 boolean firstTerm = true;
 
-                double constant = m.getELmt(i, numVars);
+                double constant = solutionExpressions[i][0];
+                if (Math.abs(constant) > 1e-9) {
+                    sb.append(String.format("%.3f", constant));
+                    firstTerm = false;
+                }
 
-                for (int j = pivotVarIndex + 1; j < numVars; j++) {
-                    if (Math.abs(m.getELmt(i, j)) > 1e-9) {
+                for (int k = 0; k < freeVarCount; k++) {
+                    double coeff = solutionExpressions[i][k + 1];
+                    if (Math.abs(coeff) > 1e-9) {
+                        if (!firstTerm && coeff > 0) sb.append(" + ");
+                        else if (coeff < 0) sb.append(firstTerm ? "-" : " - ");
 
-                        double coeff = -m.getELmt(i, j);
-                        if (sb.length() > 0) {
-                            if (coeff > 0) sb.append(" + "); else sb.append(" - ");
-                        } else {
-                            if (coeff < 0) sb.append("-");
+                        if (Math.abs(Math.abs(coeff) - 1.0) > 1e-9) {
+                            sb.append(String.format("%.3f", Math.abs(coeff)));
                         }
-                        sb.append(String.format("%.3f", Math.abs(coeff))).append(solutions[j]);
+                        sb.append(paramNames[k]);
+                        firstTerm = false;
                     }
                 }
-
-                if (Math.abs(constant) > 1e-9 || sb.length() == 0) {
-                    if (sb.length() > 0) {
-                        if (constant > 0) sb.insert(0, String.format("%.3f + ", constant));
-                        else sb.insert(0, String.format("-%.3f ", Math.abs(constant)));
-                    } else {
-                        sb.append(String.format("%.3f", constant));
-                    }
-                }
-                solutions[pivotVarIndex] = sb.toString();
-            }
-
-            for (int i = 0; i < numVars; i++) {
-                result.append(String.format("x%d = %s\n", i + 1, solutions[i]));
+                if (sb.length() == 0) sb.append("0,000");
+                result.append(sb.toString()).append("\n");
             }
         }
         return result.toString().trim();
