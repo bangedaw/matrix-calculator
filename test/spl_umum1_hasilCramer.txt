@@ -1,0 +1,14 @@
+Metode Penyelesaian: KAIDAH CRAMER
+
+Input Matriks:
+8,000 1,000 3,000 2,000 0,000
+2,000 9,000 -1,000 -2,000 1,000
+1,000 3,000 2,000 -1,000 2,000
+1,000 0,000 6,000 4,000 3,000
+
+Hasil SPL:
+SPL punya solusi unik:
+x1 = -0,224
+x2 = 0,182
+x3 = 0,709
+x4 = -0,258
