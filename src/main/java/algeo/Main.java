@@ -39,23 +39,23 @@ public class Main {
         if (option.equals("1")) {
             // Logika Input Manual
             System.out.print("Masukkan jumlah baris: ");
-            int tempRow = scanner.nextInt();
+            // --- PERBAIKAN DI SINI ---
+            int tempRow = Integer.parseInt(scanner.nextLine());
             System.out.print("Masukkan jumlah kolom: ");
-            int tempCol = scanner.nextInt();
-            scanner.nextLine();
+            int tempCol = Integer.parseInt(scanner.nextLine());
+            // Tidak perlu ada scanner.nextLine() tambahan lagi
 
             while (tempRow <= 0 || tempRow > 11 || tempCol <= 0 || tempCol > 11){
                 System.out.println("Error! Min 1 dan Max 11 untuk baris dan kolom!");
                 System.out.print("Masukkan jumlah baris: ");
-                tempRow = scanner.nextInt();
+                tempRow = Integer.parseInt(scanner.nextLine());
                 System.out.print("Masukkan jumlah kolom: ");
-                tempCol = scanner.nextInt();
-                scanner.nextLine();
+                tempCol = Integer.parseInt(scanner.nextLine());
             }
 
             matriksHasil = new Matrix(tempRow, tempCol);
             System.out.println("Masukkan elemen matriks (dipisah spasi per elemen, enter per baris): ");
-            matriksHasil.readMatrix();
+            matriksHasil.readMatrix(scanner); // Teruskan satu-satunya scanner
         } else {
             // Logika Input dari File
             System.out.print("Masukkan path file (contoh: test/spl1.txt): ");
@@ -100,7 +100,7 @@ public class Main {
 
             matriksHasil = new Matrix(tempRow, 2);
             System.out.println("Masukkan titik (x y, enter per baris): ");
-            matriksHasil.readMatrix();
+            matriksHasil.readMatrix(scanner);
         } else {
             // Logika Input dari File
             System.out.print("Masukkan path file (contoh: test/spl1.txt): ");
@@ -156,6 +156,14 @@ public class Main {
             return;
         }
         Spl opsiSpl = new Spl();
+        String nama = "";
+        String hasil = "";
+        Matrix originalMatriks = new Matrix(matriksSPL.getRow(), matriksSPL.getCol());
+        for(int i=0; i<matriksSPL.getRow(); i++) {
+            for(int j=0; j<matriksSPL.getCol(); j++) {
+                originalMatriks.setElmt(i,j, matriksSPL.getELmt(i, j));
+            }
+        }
 
         // GAUSS
         switch (option1) {
@@ -164,14 +172,18 @@ public class Main {
                 opsiSpl.gauss(matriksSPL);
                 System.out.println("\nBentuk Matriks Final: ");
                 matriksSPL.printMatrix();
+                nama = "GAUSS";
                 opsiSpl.printSPL(matriksSPL);
+                hasil = opsiSpl.solusiSPL(matriksSPL);
             }
             case "2" -> {
                 System.out.println("---- SPL: GAUSS-JORDAN ----\n");
                 opsiSpl.gaussJordan(matriksSPL);
                 System.out.println("\nBentuk Matriks Final: ");
                 matriksSPL.printMatrix();
+                nama = "GAUSS-JORDAN";
                 opsiSpl.printSPL(matriksSPL);
+                hasil = opsiSpl.solusiSPL(matriksSPL);
             }
             case "3" -> {
                 System.out.println("---- SPL: KAIDAH CRAMER ----\n");
@@ -180,7 +192,9 @@ public class Main {
                     System.out.println("Untuk input manual, min 1 dan max 11x11. Untuk input file, min 1 dan max 1001");
                     return;
                 }
+                nama = "KAIDAH CRAMER";
                 opsiSpl.kaidahCramer(matriksSPL);
+                hasil = opsiSpl.solusiSPL(matriksSPL);
             }
             case "4" -> {
                 System.out.println("---- SPL: MATRIKS BALIKAN ----\n");
@@ -189,10 +203,16 @@ public class Main {
                     System.out.println("Untuk input manual, min 1 dan max 11x11. Untuk input file, min 1 dan max 1001");
                     return;
                 }
+                nama = "MATRIKS BALIKAN";
                 opsiSpl.invers(matriksSPL);
+                hasil = opsiSpl.solusiSPL(matriksSPL);
 
             }
         }
+        String contentToSave = "Metode Penyelesaian: " + nama + "\n\n" +
+                "Input Matriks:\n" + originalMatriks.toString() + "\n\n" +
+                "Hasil SPL:\n" + hasil;
+        askToSaveFile(scanner, contentToSave);
     }
 
 
@@ -222,15 +242,23 @@ public class Main {
         }
 
         Determinan det = new Determinan();
+        String nama = "";
+        double hasil = 0;
 
         if (option1.equals("1")) {
             System.out.println("\n---- DETERMINAN: EKSPANSI KOFAKTOR ----\n");
             System.out.println("Ekspansi Kofaktor secara baris ke-1");
+            hasil = det.ekspansiKofaktor(matriksDet);
             System.out.printf("\n\nHasil dari determinan: %.3f\n", det.ekspansiKofaktor(matriksDet));
         } else if (option1.equals("2")){
             System.out.println("\n---- DETERMINAN: REDUKSI BARIS OBE ----\n");
+            hasil = det.reduksiBaris(matriksDet);
             System.out.printf("\n\nHasil dari determinan: %.3f\n", det.reduksiBaris(matriksDet));
         }
+        String contentToSave = "Metode: " + nama + "\n\n" +
+                "Input Matriks:\n" + matriksDet.toString() + "\n\n" +
+                "Hasil Determinan: " + String.format("%.3f", hasil);
+        askToSaveFile(scanner, contentToSave);
 
     }
 
@@ -244,6 +272,8 @@ public class Main {
         System.out.print("Input pilihan Anda (0-2): ");
         String choice = scanner.next();
         InversSolver opsiInvers = new InversSolver();
+
+        String nama = "";
         while (!choice.equals("0") && !choice.equals("1") && !choice.equals("2")){
             System.out.println("ULANG! Input belum sesuai!");
             System.out.print("Input pilihan anda (0-2): ");
@@ -253,6 +283,13 @@ public class Main {
         Matrix inverseMatrix = null;
         scanner.nextLine();
         Matrix matriksInvers = getMatrixFromInput(scanner);
+
+        Matrix originalMatriks = new Matrix(matriksInvers.getRow(),  matriksInvers.getCol());
+        for(int i=0; i<matriksInvers.getRow(); i++) {
+            for(int j=0; j<matriksInvers.getCol(); j++) {
+                originalMatriks.setElmt(i,j, matriksInvers.getELmt(i, j));
+            }
+        }
 
         if (!matriksInvers.isMatrixValid()){
             System.out.println("\nMatriks tidak valid!");
@@ -264,6 +301,7 @@ public class Main {
         }
 
         if (choice.equals("1")) {
+            nama = "Augmentasi (Reduksi Baris)";
             inverseMatrix = opsiInvers.findInverseByAugment(matriksInvers);
         } else {
             inverseMatrix = opsiInvers.findInverseByAdjoin(matriksInvers);
@@ -276,6 +314,11 @@ public class Main {
             System.out.println("\n---- HASIL AKHIR MATRIKS BALIKAN ----");
             inverseMatrix.printMatrix();
         }
+        String contentToSave = "Metode: " + nama + "\n\n" +
+                "Input Matriks:\n" + originalMatriks.toString() + "\n\n" +
+                "Hasil Balikan:\n" + matriksInvers.toString() + "\n\n";
+        askToSaveFile(scanner, contentToSave);
+
     }
 
     public static void runInterpolasiMenu(Scanner scanner) {
@@ -302,14 +345,22 @@ public class Main {
         Interpolasi opsiInterpolasi = new Interpolasi();
 
         boolean valid = opsiInterpolasi.setDataFromMatrix(pointsMatrix);
-
+        String nama = "";
+        String hasil = "";
         if (valid) {
 
             if (option.equals("1")) {
+                nama = "Interpolasi Polinomial";
                 opsiInterpolasi.hitungPolinomial(scanner);
+                hasil = opsiInterpolasi.getPolinomialAsString();
             } else{
+                nama = "Interpolasi Spline Bezier";
                 opsiInterpolasi.hitungSplineBezier();
             }
+            String contentToSave = "Metode Interpolasi: " + nama + "\n\n" +
+                    "Input Titik:\n" + pointsMatrix.toString() + "\n\n" +
+                    hasil;
+            askToSaveFile(scanner, contentToSave);
         }
     }
 

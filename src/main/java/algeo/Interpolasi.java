@@ -167,4 +167,30 @@ public class Interpolasi {
         }
         return solution;
     }
+
+    public String getPolinomialAsString() {
+        Matrix matrixPolinom = buatMatrixPolinom();
+        Spl splSolver = new Spl();
+        // Proses Gauss-Jordan dilakukan secara internal tanpa printing
+        splSolver.gaussJordan(matrixPolinom);
+
+        double[] koefisien = new double[n];
+        for (int i = 0; i < n; i++) {
+            koefisien[i] = matrixPolinom.getELmt(i, n);
+        }
+
+        StringBuilder result = new StringBuilder();
+        double minX = xData[0], maxX = xData[0];
+        for (double x : xData) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+        }
+
+        result.append("Domain Interpolasi: ").append(String.format("[%.3f, %.3f]\n", minX, maxX));
+        result.append("Persamaan Hasil: ").append(bangunPersamaanString(koefisien));
+
+        return result.toString();
+    }
+
 }
+

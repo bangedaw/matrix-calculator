@@ -11,7 +11,6 @@ public class Matrix {
     int row;
     int col;
 
-    Scanner scanner = new Scanner(System.in);
 
     public Matrix(int rows, int cols) {
         this.matriks = new double[rows][cols];
@@ -136,18 +135,6 @@ public class Matrix {
         return hasil;
     }
 
-    public void printMatrix() {
-        for (int i = 0; i < getRow(); i++) {
-            for (int j = 0; j < getCol(); j++) {
-                double temp = getELmt(i,j);
-                if (temp < 1e-9){
-                    temp = 0.0;
-                }
-                System.out.printf("%.3f ", temp);
-            }
-            System.out.println();
-        }
-    }
     private boolean isNumeric(String str) {
         if (str == null || str.isEmpty()) {
             return false;
@@ -174,6 +161,10 @@ public class Matrix {
             }
         }
         return true;
+    }
+
+    public void printMatrix() {
+        System.out.println(this.toString());
     }
 
     private double parseInput(String input) {
@@ -208,24 +199,17 @@ public class Matrix {
         }
     }
 
-    public void readMatrix() {
-        for (int i = 0; i < getRow(); i++) {
-            for (int j = 0; j < getCol(); j++) {
-                String input = scanner.next();
-                setElmt(i, j, parseInput(input));
-            }
-
-        }
-    }
-
     public void readMatrix(Scanner scanner) {
         for (int i = 0; i < getRow(); i++) {
             for (int j = 0; j < getCol(); j++) {
-                String input = scanner.next();
-                setElmt(i, j, parseInput(input));
+                if (scanner.hasNext()) { // Pastikan ada input
+                    String input = scanner.next();
+                    setElmt(i, j, parseInput(input));
+                }
             }
         }
     }
+
 
     public void tukerBaris(int i, int j) {
         i--;
@@ -334,7 +318,6 @@ public class Matrix {
         return result;
     }
 
-    @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < getRow(); i++) {

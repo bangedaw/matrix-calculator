@@ -18,7 +18,7 @@ public class Spl {
                 }
 
                 double val = m.getELmt(prosesRow, prosesCol);
-                if (!(val < 1e-9)) {
+                if (Math.abs(val) > 1e-9) {
                     m.kaliBaris(prosesRow + 1, (1 / val));
                     System.out.println("*) Membuat angka bukan nol pertama menjadi 1 pada baris ke-" + (prosesRow + 1));
                     m.printMatrix();
@@ -26,7 +26,7 @@ public class Spl {
 
                 for (int i = prosesRow + 1; i < m.getRow(); i++){
                     double temp = m.getELmt(i, prosesCol);
-                    if (!(temp < 1e-9)) {
+                    if (Math.abs(temp) > 1e-9) {
                         m.tambahBaris(i + 1, prosesRow + 1, -temp);
                         System.out.println("*) Membuat angka dibawah 1 menjadi 0 pada baris ke-" + (i + 1));
                         m.printMatrix();
