@@ -393,6 +393,7 @@ public class Main {
             System.out.println("Yakin ingin menlanjutkan Regresi Polinomial Berganda? (y/n)");
             choice = scanner.next();
         }
+        if (choice.equals("y")) return;
         
         Matrix dataMatrix = getMatrixFromInput(scanner);
         if (!dataMatrix.isMatrixValid() || dataMatrix.getRow() == 0) {
