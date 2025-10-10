@@ -456,7 +456,7 @@ public class App extends Application {
                 alert.showAndWait();
                 return;
             }
-            FileSaver.saveTextToFile(primaryStage, currentContent, "Hasil_Perhitungan.txt");
+            FileSaver.saveTextToFileGUI(primaryStage, currentContent, "Hasil_Perhitungan.txt");
         });
         return saveButton;
     }

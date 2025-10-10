@@ -120,15 +120,15 @@ public class Main {
         System.out.print("\nApakah Anda ingin menyimpan hasil ke dalam file? (y/n): ");
         String choice = scanner.nextLine();
         while (!choice.equalsIgnoreCase("y") && !choice.equalsIgnoreCase("n")) {
-            System.out.print("Input tidak valid! y/n!");
+            System.out.print("Input tidak valid. Masukkan y atau n: ");
             choice = scanner.nextLine();
         }
 
         if (choice.equalsIgnoreCase("y")) {
             System.out.print("Masukkan nama file (contoh: hasil.txt): ");
             String filename = scanner.nextLine();
-            // Kita menggunakan null untuk Stage karena ini adalah aplikasi CLI
-            FileSaver.saveTextToFile(null, contentToSave, filename);
+
+            FileSaver.saveTextToFileCLI(filename, contentToSave);
         }
     }
 
@@ -209,6 +209,7 @@ public class Main {
 
             }
         }
+        scanner.nextLine();
         String contentToSave = "Metode Penyelesaian: " + nama + "\n\n" +
                 "Input Matriks:\n" + originalMatriks.toString() + "\n\n" +
                 "Hasil SPL:\n" + hasil;
@@ -314,6 +315,7 @@ public class Main {
             System.out.println("\n---- HASIL AKHIR MATRIKS BALIKAN ----");
             inverseMatrix.printMatrix();
         }
+        scanner.nextLine();
         String contentToSave = "Metode: " + nama + "\n\n" +
                 "Input Matriks:\n" + originalMatriks.toString() + "\n\n" +
                 "Hasil Balikan:\n" + matriksInvers.toString() + "\n\n";

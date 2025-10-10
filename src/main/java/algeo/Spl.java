@@ -55,7 +55,7 @@ public class Spl {
             if (prosesCol != -1) {
                 for (int k = i - 1; k >= 0; k--) {
                     double factor = m.getELmt(k, prosesCol);
-                    if (!(factor < 1e-9)) {
+                    if (Math.abs(factor) > 1e-9) {
                         m.tambahBaris(k + 1, i + 1, -factor);
                         System.out.println("*) Membuat 0 di atas 1 pada baris ke-" + (k + 1) + ", kolom " + (prosesCol + 1));
                         m.printMatrix();
