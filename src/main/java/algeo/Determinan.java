@@ -1,5 +1,3 @@
-// PASTE DAN GANTI SELURUH ISI FILE INI
-// File: algeo1-interupsi-diameter/src/main/java/algeo/Determinan.java
 
 package algeo;
 import java.lang.Math;
@@ -7,8 +5,6 @@ import java.lang.Math;
 public class Determinan {
 
     public double ekspansiKofaktor(Matrix m) {
-        // Metode ini sengaja dibiarkan karena merupakan salah satu fitur
-        // tapi tidak akan digunakan untuk kalkulasi internal yang krusial
         if (m.getRow() != m.getCol()) {
             return Double.NaN;
         } else {
@@ -84,7 +80,7 @@ public class Determinan {
         return determinan * detMultiplier;
     }
 
-    public double reduksiBaris(Matrix m) {
+    public double reduksiBaris(Matrix m) { //mirip2 gauss pokoknya tapi dihitung aja berapa kali tuker barisnya
         if (m.getCol() != m.getRow()) {
             return Double.NaN;
         }

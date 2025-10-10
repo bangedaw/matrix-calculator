@@ -37,7 +37,6 @@ public class Main {
 
         Matrix matriksHasil;
         if (option.equals("1")) {
-            // Logika Input Manual
             System.out.print("Masukkan jumlah baris: ");
             int tempRow = Integer.parseInt(scanner.nextLine());
             System.out.print("Masukkan jumlah kolom: ");
@@ -56,7 +55,6 @@ public class Main {
             matriksHasil.readMatrix(scanner);
             scanner.nextLine();
         } else {
-            // Logika Input dari File
             System.out.println("Masukkan path file (contoh: test/spl1.txt): ");
             String filePath = scanner.nextLine();
             matriksHasil = new Matrix(filePath);
@@ -369,11 +367,10 @@ public class Main {
                     }
                 }
 
-            } else { // Opsi 2: Spline Bezier
+            } else {
                 if (pointsMatrix.getRow() < 3) return;
                 nama = "Interpolasi Spline Bezier";
                 opsiInterpolasi.hitungSplineBezier();
-                // Untuk Spline Bezier, kita bisa buat string hasil manual jika perlu disimpan
                 hasil = opsiInterpolasi.getSplineBezierAsString();
             }
 

@@ -1,5 +1,3 @@
-// PASTE DAN GANTI SELURUH ISI FILE INI
-// File: algeo1-interupsi-diameter/src/main/java/algeo/InversSolver.java
 
 package algeo;
 
@@ -151,9 +149,9 @@ public class InversSolver {
 
         System.out.println("1. Menghitung determinan matriks A (menggunakan metode numerik stabil)...");
         double det = detUtil.determinanAja(A);
-        System.out.printf("\nDeterminan(A) = %.12g\n", det);
+        System.out.printf("\nDeterminan(A) = %.3e\n", det);
 
-        // [FIX] Toleransi diperkecil agar tidak menganggap determinan kecil sebagai nol
+        //diperkecil biar tidak menganggap determinan kecil sebagai nol MATRIKS H WKWKKWKWKWK
         if (Math.abs(det) < 1e-20) {
             return null;
         }

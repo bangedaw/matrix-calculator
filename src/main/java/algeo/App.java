@@ -20,7 +20,6 @@ public class App extends Application {
     private Stage primaryStage;
     private Scene mainMenuScene;
 
-    // (Method captureOutput dan copyMatrix tetap sama)
     private String captureOutput(Runnable task) {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         PrintStream ps = new PrintStream(baos);
@@ -49,7 +48,6 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) {
-        // (Isi method start tetap sama)
         primaryStage = stage;
         primaryStage.setTitle("Kalkulator Matriks Algeo");
         VBox mainMenuLayout = new VBox(15);
@@ -103,7 +101,6 @@ public class App extends Application {
             String selectedMethod = methodComboBox.getValue();
             Spl splSolver = new Spl();
 
-            // 1. Tampilkan proses lengkap di GUI
             String fullOutput = captureOutput(() -> {
                 if (selectedMethod.contains("Gauss-Jordan")) splSolver.gaussJordan(matrixForProcess);
                 else if (selectedMethod.contains("Cramer")) splSolver.kaidahCramer(matrixForProcess);
@@ -114,17 +111,15 @@ public class App extends Application {
             });
             resultArea.setText(fullOutput);
 
-            // 2. Dapatkan hasil akhir yang BERSIH menggunakan method "silent"
             String finalResultString;
             if (selectedMethod.contains("Cramer")) {
                 finalResultString = splSolver.kaidahCramerSilent(originalMatrix);
             } else if (selectedMethod.contains("Balikan")) {
                 finalResultString = splSolver.inversSilent(originalMatrix);
-            } else { // Gauss dan Gauss-Jordan
-                // Kita perlu jalankan prosesnya lagi secara silent untuk mendapat matriks akhir
+            } else { // Gauss sama Gauss-Jordan
                 Matrix matrixForSilentProcess = copyMatrix(originalMatrix);
                 if (selectedMethod.contains("Gauss-Jordan")) {
-                    splSolver.gaussJordan(matrixForSilentProcess); // Bisa dibuat versi silent jika mau
+                    splSolver.gaussJordan(matrixForSilentProcess);
                 } else {
                     splSolver.gauss(matrixForSilentProcess);
                 }
@@ -256,16 +251,14 @@ public class App extends Application {
         Button calculateButton = new Button("Hitung");
         Button saveButton = createSaveButton(contentToSave);
 
-        // --- ELEMEN GUI BARU UNTUK PREDIKSI ---
         Label predictLabel = new Label("Masukkan nilai x untuk prediksi:");
         TextField xField = new TextField();
         xField.setPromptText("contoh: 2.5");
         Button predictButton = new Button("Prediksi");
         HBox predictionBox = new HBox(10, predictLabel, xField, predictButton);
         predictionBox.setAlignment(Pos.CENTER_LEFT);
-        predictionBox.setVisible(false); // Awalnya disembunyikan
+        predictionBox.setVisible(false);
 
-        // Untuk menyimpan koefisien hasil perhitungan
         final AtomicReference<double[]> koefisienRef = new AtomicReference<>();
         final Interpolasi interpolator = new Interpolasi();
 
@@ -288,21 +281,19 @@ public class App extends Application {
             predictionBox.setVisible(false);
 
             if (selectedMethod.contains("Polinomial")) {
-                // Jalankan perhitungan dan tampilkan hasilnya
                 String fullOutput = captureOutput(() -> interpolator.hitungPolinomial());
                 resultArea.setText(fullOutput);
 
-                // Hitung dan simpan koefisien secara "diam-diam" untuk prediksi nanti
                 Matrix matrixPolinom = interpolator.buatMatrixPolinom();
                 Spl splSolver = new Spl();
-                splSolver.gaussJordan(matrixPolinom); // proses tanpa print
+                splSolver.gaussJordan(matrixPolinom);
                 double[] koefisien = new double[pointsMatrix.getRow()];
                 for (int i = 0; i < pointsMatrix.getRow(); i++) {
                     koefisien[i] = matrixPolinom.getELmt(i, pointsMatrix.getRow());
                 }
-                koefisienRef.set(koefisien); // Simpan koefisien
+                koefisienRef.set(koefisien);
 
-                predictionBox.setVisible(true); // Tampilkan kotak prediksi
+                predictionBox.setVisible(true);
             } else { // Spline Bezier
                 String fullOutput = captureOutput(() -> interpolator.hitungSplineBezier());
                 resultArea.setText(fullOutput);
@@ -313,11 +304,10 @@ public class App extends Application {
             String xInput = xField.getText();
             double[] koefisien = koefisienRef.get();
             if (xInput == null || xInput.trim().isEmpty() || koefisien == null) {
-                return; // Jangan lakukan apa-apa jika input kosong
+                return;
             }
             try {
                 double x_est = Double.parseDouble(xInput);
-                // Panggil method baru yang kita buat di Interpolasi.java
                 double y_est = interpolator.hitungNilaiY(koefisien, x_est);
                 resultArea.appendText(String.format("\n\n-> Nilai P(%.3f) adalah = %.3f", x_est, y_est));
             } catch (NumberFormatException nfe) {
@@ -360,7 +350,6 @@ public class App extends Application {
                 });
                 resultArea.setText(fullOutput);
 
-                // Ekstrak hanya persamaan dari output
                 int startIndex = fullOutput.indexOf("--- PERSAMAAN REGRESI ---");
                 int endIndex = fullOutput.indexOf("--- SESI PREDIKSI ---");
                 String finalResultString = (startIndex != -1 && endIndex != -1) ?
@@ -413,13 +402,10 @@ public class App extends Application {
             if (text.isEmpty()) return null;
 
             try {
-                // --- LOGIKA BARU YANG SEPENUHNYA MEMPERBAIKI MASALAH GUI ---
 
-                // 1. Pisahkan seluruh blok teks menjadi baris-baris
                 String[] lines = text.split("\\r?\\n");
                 if (lines.length == 0) return null;
 
-                // 2. Tentukan dimensi matriks dari baris pertama yang tidak kosong
                 int rows = lines.length;
                 int cols = 0;
                 for(String line : lines) {
@@ -428,34 +414,29 @@ public class App extends Application {
                         break;
                     }
                 }
-                if(cols == 0) return null; // Terjadi jika semua baris kosong
+                if(cols == 0) return null;
 
                 Matrix matrix = new Matrix(rows, cols);
 
-                // 3. Isi matriks baris per baris
                 for (int i = 0; i < rows; i++) {
                     String[] values = lines[i].trim().split("\\s+");
 
-                    // Mengatasi jika ada baris kosong di tengah-tengah input
                     if (values.length == 1 && values[0].isEmpty()) {
                         for (int j = 0; j < cols; j++) matrix.setElmt(i, j, 0);
                         continue;
                     }
 
-                    // Pastikan jumlah kolom konsisten
                     if (values.length != cols) {
                         System.out.println("Error: Jumlah kolom tidak konsisten pada baris " + (i + 1));
-                        return null; // Tandai sebagai input tidak valid
+                        return null;
                     }
 
-                    // Parsing nilai dan masukkan ke matriks
                     for (int j = 0; j < cols; j++) {
-                        double val = matrix.parseInput(values[j]); // Gunakan parseInput yang sudah ada
+                        double val = matrix.parseInput(values[j]);
                         matrix.setElmt(i, j, val);
                     }
                 }
                 return matrix;
-                // --- AKHIR PERBAIKAN ---
 
             } catch (Exception e) {
                 System.out.println("Error saat mem-parsing input dari TextArea: " + e.getMessage());

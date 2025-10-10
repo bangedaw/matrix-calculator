@@ -65,7 +65,6 @@ public class Spl {
         }
     }
 
-    // GANTI method kaidahCramer YANG LAMA dengan ini
     public void kaidahCramer(Matrix m){
         Determinan det = new Determinan();
         Matrix a = m.copyMatrixbuatCramer();
@@ -74,7 +73,6 @@ public class Spl {
 
         double detA = det.determinanAja(a);
 
-        // [FIX] Gunakan toleransi yang sama kecilnya dengan di InversSolver
         if (Math.abs(detA) > 1e-20) {
             System.out.printf("\nDETERMINAN DARI MATRIKS A: %.12g\n\n", detA);
             double[] solutions = new double[m.getCol() - 1];

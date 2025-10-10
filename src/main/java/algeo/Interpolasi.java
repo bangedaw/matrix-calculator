@@ -29,7 +29,6 @@ public class Interpolasi {
     }
 
 
-    // GANTI method hitungPolinomial yang sudah diubah sebelumnya dengan ini:
     public double[] hitungPolinomial() {
         Matrix matrixPolinom = buatMatrixPolinom();
         System.out.println("\nMatriks SPL yang terbentuk:");
@@ -185,7 +184,6 @@ public class Interpolasi {
         Matrix bx = new Matrix(size, 1);
         Matrix by = new Matrix(size, 1);
 
-        // Membangun matriks A, bx, dan by (logika ini sama seperti di hitungSplineBezier)
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
                 if (i == j) A.setElmt(i, j, 4.0);
@@ -202,7 +200,6 @@ public class Interpolasi {
         bx.setElmt(size - 1, 0, bx.getELmt(size - 1, 0) - xData[n-1]);
         by.setElmt(size - 1, 0, by.getELmt(size - 1, 0) - yData[n-1]);
 
-        // Menyelesaikan SPL secara "diam" menggunakan metode invers statis
         Matrix A_inv = Invers.inverse(A);
         if (A_inv == null) {
             return "Gagal menghitung: matriks bersifat singular.";
@@ -210,7 +207,6 @@ public class Interpolasi {
         Matrix solX = A_inv.multiply(bx);
         Matrix solY = A_inv.multiply(by);
 
-        // Membangun string hasil
         StringBuilder sb = new StringBuilder();
         sb.append("--- HASIL INTERPOLASI SPLINE BEZIER KUBIK ---\n");
         sb.append("Titik-titik kontrol (B) yang ditemukan:\n");
