@@ -8,14 +8,12 @@ public class Invers {
         if (A.getRow() != A.getCol()) return null;
         int n = A.getRow();
 
-        // Bangun [A | I]
         Matrix aug = new Matrix(n, 2*n);
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) aug.setElmt(i, j, A.getELmt(i, j));
             for (int j = 0; j < n; j++) aug.setElmt(i, n + j, (i == j) ? 1.0 : 0.0);
         }
-
-        // Gauss-Jordan
+        //gauss jordan
         for (int col = 0; col < n; col++) {
             int pivot = col;
             double maxAbs = Math.abs(aug.getELmt(pivot, col));

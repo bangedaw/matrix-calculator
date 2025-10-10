@@ -34,7 +34,6 @@ public class Matrix {
             fileScanner.close();
 
             if (lines.isEmpty()) {
-                // File kosong, buat matriks 0x0
                 this.row = 0;
                 this.col = 0;
                 this.matriks = new double[0][0];
@@ -42,12 +41,10 @@ public class Matrix {
                 return;
             }
 
-            // Inisialisasi dimensi dan matriks
             this.row = lines.size();
             this.col = lines.get(0).length;
             this.matriks = new double[this.row][this.col];
 
-            // Isi matriks dengan data dari file
             for (int i = 0; i < this.row; i++) {
                 String[] values = lines.get(i);
                 for (int j = 0; j < this.col; j++) {
@@ -59,7 +56,7 @@ public class Matrix {
 
         } catch (FileNotFoundException e) {
             System.out.println("\nError: File tidak ditemukan di path '" + filePath + "'");
-            // Buat matriks tidak valid jika file tidak ditemukan
+
             this.row = 0;
             this.col = 0;
             this.matriks = new double[0][0];
@@ -120,18 +117,15 @@ public class Matrix {
             char c = str.charAt(i);
 
             if (c == '-') {
-                // Tanda minus hanya valid jika di awal dan string lebih dari 1 karakter
                 if (i != 0 || str.length() == 1) {
                     return false;
                 }
             } else if (c == '.') {
-                // Hanya boleh ada satu titik desimal
                 if (hasDecimalPoint) {
                     return false;
                 }
                 hasDecimalPoint = true;
             } else if (!Character.isDigit(c)) {
-                // Jika karakter bukan digit (dan bukan '-' atau '.'), maka tidak valid
                 return false;
             }
         }
@@ -148,7 +142,6 @@ public class Matrix {
         if (sanitizedInput.contains("/")) {
             String[] fraction = sanitizedInput.split("/");
 
-            // Validasi format pecahan
             if (fraction.length == 2 && isNumeric(fraction[0]) && isNumeric(fraction[1])) {
                 double numerator = Double.parseDouble(fraction[0]);
                 double denominator = Double.parseDouble(fraction[1]);
@@ -164,7 +157,6 @@ public class Matrix {
                 return 0.0;
             }
         } else {
-            // Validasi format angka biasa
             if (isNumeric(sanitizedInput)) {
                 return Double.parseDouble(sanitizedInput);
             } else {
@@ -177,7 +169,7 @@ public class Matrix {
     public void readMatrix(Scanner scanner) {
         for (int i = 0; i < getRow(); i++) {
             for (int j = 0; j < getCol(); j++) {
-                if (scanner.hasNext()) { // Pastikan ada input
+                if (scanner.hasNext()) {
                     String input = scanner.next();
                     setElmt(i, j, parseInput(input));
                 }
