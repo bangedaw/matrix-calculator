@@ -140,6 +140,8 @@ public class Determinan {
             }
         }
 
+        if (determinan == -0.0) determinan = 0;
+
         return determinan;
     }
 }
