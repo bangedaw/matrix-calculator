@@ -18,31 +18,6 @@ public class Matrix {
         this.col = cols;
     }
 
-    public Matrix(Scanner Scanner) { //belom bikin yang baca dari file
-        System.out.print("row 1-11: ");
-        this.row = Scanner.nextInt();
-
-        System.out.print("col 1-11: ");
-        this.col = Scanner.nextInt();
-        while (this.row > 11 || this.row <= 0 || this.col > 11 || this.col <= 0) {
-            System.out.print("Ulang! row 1-11: ");
-            this.row = Scanner.nextInt();
-
-            System.out.print("col 1-11: ");
-            this.col = Scanner.nextInt();
-
-            if (this.row <= 11 && this.row > 0 && this.col <= 11 && this.col > 0) {
-                break;
-            }
-        }
-        this.matriks = new double[this.row][this.col];
-        for (int i = 0; i < this.row; i++) {
-            for (int j = 0; j < this.col; j++) {
-                System.out.print("M[" + (i + 1) + "][" + (j + 1) + "]: ");
-                this.matriks[i][j] = Scanner.nextDouble();
-            }
-        }
-    }
 
     public Matrix(String filePath) {
         List<String[]> lines = new ArrayList<>();
@@ -167,7 +142,7 @@ public class Matrix {
         System.out.println(this.toString());
     }
 
-    private double parseInput(String input) {
+    public double parseInput(String input) {
         String sanitizedInput = input.replace(',', '.').replace("(", "").replace(")", ""); // Ganti koma dengan titik
 
         if (sanitizedInput.contains("/")) {

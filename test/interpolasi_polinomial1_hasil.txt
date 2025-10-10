@@ -1,0 +1,13 @@
+Metode Interpolasi: Interpolasi Polinomial
+
+Input Titik:
+0,100 0,003
+0,300 0,067
+0,500 0,148
+0,700 0,248
+0,900 0,370
+1,100 0,518
+1,300 0,697
+
+Domain Interpolasi: [0,100, 1,300]
+Persamaan Hasil: P(x) = -0,023 + 0,240x + 0,197x^2 + 0,026x^4

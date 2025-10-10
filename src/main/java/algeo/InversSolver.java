@@ -5,7 +5,6 @@ import java.util.Scanner;
 public class InversSolver {
 
     public void solveWithInverse(Matrix augmentedMatrix) {
-        System.out.println("----- SPL DENGAN METODE INVERS -----");
         int n = augmentedMatrix.getRow();
         if (n != augmentedMatrix.getCol() - 1) {
             System.out.println("Error: Matriks koefisien A harus persegi.");
@@ -46,6 +45,8 @@ public class InversSolver {
         if (inverseA == null) {
             System.out.println("\nMatriks A adalah matriks singular (determinan = 0), sehingga tidak memiliki balikan.");
             System.out.println("SPL tidak dapat diselesaikan dengan metode ini.");
+            System.out.println("\n---- KESIMPULAN ----");
+            System.out.println("SPL tidak memiliki solusi unik (bisa banyak solusi atau tidak ada solusi).");
             return;
         }
 
@@ -54,7 +55,8 @@ public class InversSolver {
         System.out.println("Hasil perkalian A⁻¹ * b:");
         x.printMatrix();
 
-        System.out.println("\n--- SOLUSI ---");
+        System.out.println("\n---- KESIMPULAN ----");
+        System.out.println("SPL punya solusi unik:");
         for (int i = 0; i < x.getRow(); i++) {
             System.out.printf("x%d = %.3f\n", (i + 1), x.getELmt(i, 0));
         }
@@ -173,6 +175,7 @@ public class InversSolver {
         return inverse;
     }
 
+    // GANTI method solveWithInverseSilent YANG LAMA dengan ini
     public String solveWithInverseSilent(Matrix augmentedMatrix) {
         int n = augmentedMatrix.getRow();
         if (n != augmentedMatrix.getCol() - 1) {
@@ -189,15 +192,16 @@ public class InversSolver {
         }
 
         Matrix inverseA = Invers.inverse(A);
+        StringBuilder sb = new StringBuilder();
 
         if (inverseA == null) {
-            return "Matriks A adalah matriks singular, solusi tidak dapat ditemukan.";
-        }
-
-        Matrix x = inverseA.multiply(b);
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < x.getRow(); i++) {
-            sb.append(String.format("x%d = %.3f\n", (i + 1), x.getELmt(i, 0)));
+            sb.append("SPL tidak memiliki solusi unik (bisa banyak solusi atau tidak ada solusi).");
+        } else {
+            Matrix x = inverseA.multiply(b);
+            sb.append("SPL punya solusi unik:\n");
+            for (int i = 0; i < x.getRow(); i++) {
+                sb.append(String.format("x%d = %.3f\n", (i + 1), x.getELmt(i, 0)));
+            }
         }
         return sb.toString().trim();
     }

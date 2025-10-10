@@ -65,14 +65,18 @@ public class Spl {
         }
     }
 
+    // GANTI method kaidahCramer YANG LAMA dengan ini
     public void kaidahCramer(Matrix m){
         Determinan det = new Determinan();
         Matrix a = m.copyMatrixbuatCramer();
         System.out.println("Matriks A:");
         a.printMatrix();
         double detA = det.determinanAja(a);
-        if (detA != 0) {
+
+        if (Math.abs(detA) > 1e-9) {
             System.out.printf("\nDETERMINAN DARI MATRIKS A: %.3f\n\n", detA);
+            double[] solutions = new double[m.getCol() - 1];
+
             for (int i = 0; i < m.getCol() - 1; i++) {
                 System.out.println("Matriks A" + (i + 1) + ": ");
                 Matrix temp = m.copyMatrixbuatCramer();
@@ -80,11 +84,22 @@ public class Spl {
                     temp.setElmt(j, i, m.getELmt(j, m.getCol() - 1));
                 }
                 temp.printMatrix();
+                double detAi = det.determinanAja(temp);
+                solutions[i] = detAi / detA;
                 System.out.printf("x%d = det(A%d)/det(A) = %.3f / %.3f = %.3f\n\n",
-                        i + 1, i + 1, det.determinanAja(temp), detA, (det.determinanAja(temp) / detA));
+                        i + 1, i + 1, detAi, detA, solutions[i]);
             }
+
+            System.out.println("---- KESIMPULAN ----");
+            System.out.println("SPL punya solusi unik:");
+            for (int i = 0; i < solutions.length; i++) {
+                System.out.printf("x%d = %.3f\n", i + 1, solutions[i]);
+            }
+
         } else {
             System.out.println("Determinan A = 0, sehingga tidak dapat dicari menggunakan Kaidah Cramer.");
+            System.out.println("\n---- KESIMPULAN ----");
+            System.out.println("SPL tidak memiliki solusi unik (bisa banyak solusi atau tidak ada solusi).");
         }
     }
 
@@ -94,7 +109,8 @@ public class Spl {
         double detA = det.determinanAja(a);
         StringBuilder sb = new StringBuilder();
 
-        if (detA != 0) {
+        if (Math.abs(detA) > 1e-9) {
+            sb.append("SPL punya solusi unik:\n");
             for (int i = 0; i < m.getCol() - 1; i++) {
                 Matrix temp = m.copyMatrixbuatCramer();
                 for (int j = 0; j < m.getRow(); j++) {
@@ -104,7 +120,7 @@ public class Spl {
                 sb.append(String.format("x%d = %.3f\n", i + 1, result));
             }
         } else {
-            sb.append("Determinan A = 0, solusi tidak dapat ditemukan dengan metode ini.");
+            sb.append("SPL tidak memiliki solusi unik (bisa banyak solusi atau tidak ada solusi).");
         }
         return sb.toString().trim();
     }
@@ -117,7 +133,6 @@ public class Spl {
 
     public String solusiSPL(Matrix m) {
         StringBuilder result = new StringBuilder();
-        result.append("---- KESIMPULAN ----\n");
 
         for (int i = 0; i < m.getRow(); i++) {
             boolean isRowZero = true;

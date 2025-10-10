@@ -108,7 +108,9 @@ public class App extends Application {
                 if (selectedMethod.contains("Gauss-Jordan")) splSolver.gaussJordan(matrixForProcess);
                 else if (selectedMethod.contains("Cramer")) splSolver.kaidahCramer(matrixForProcess);
                 else if (selectedMethod.contains("Balikan")) splSolver.invers(matrixForProcess);
-                else splSolver.gauss(matrixForProcess);
+                else {
+                    splSolver.gauss(matrixForProcess);
+                    splSolver.printSPL(matrixForProcess);}
             });
             resultArea.setText(fullOutput);
 
@@ -254,51 +256,80 @@ public class App extends Application {
         Button calculateButton = new Button("Hitung");
         Button saveButton = createSaveButton(contentToSave);
 
+        // --- ELEMEN GUI BARU UNTUK PREDIKSI ---
+        Label predictLabel = new Label("Masukkan nilai x untuk prediksi:");
+        TextField xField = new TextField();
+        xField.setPromptText("contoh: 2.5");
+        Button predictButton = new Button("Prediksi");
+        HBox predictionBox = new HBox(10, predictLabel, xField, predictButton);
+        predictionBox.setAlignment(Pos.CENTER_LEFT);
+        predictionBox.setVisible(false); // Awalnya disembunyikan
+
+        // Untuk menyimpan koefisien hasil perhitungan
+        final AtomicReference<double[]> koefisienRef = new AtomicReference<>();
+        final Interpolasi interpolator = new Interpolasi();
+
         calculateButton.setOnAction(e -> {
             Matrix pointsMatrix = inputController.getMatrix();
             if (pointsMatrix == null || !pointsMatrix.isMatrixValid()) {
                 resultArea.setText("Error: Input data titik tidak valid.");
+                predictionBox.setVisible(false);
+                return;
+            }
+
+            if (!interpolator.setDataFromMatrix(pointsMatrix)) {
+                resultArea.setText("Input data tidak valid untuk interpolasi.");
+                predictionBox.setVisible(false);
                 return;
             }
 
             String selectedMethod = methodComboBox.getValue();
-            Interpolasi interpolator = new Interpolasi();
+            resultArea.clear();
+            predictionBox.setVisible(false);
 
-            String fullOutput = captureOutput(() -> {
-                if (interpolator.setDataFromMatrix(pointsMatrix)) {
-                    if (selectedMethod.contains("Polinomial")) {
-                        interpolator.hitungPolinomial(new Scanner("q"));
-                    } else {
-                        interpolator.hitungSplineBezier();
-                    }
+            if (selectedMethod.contains("Polinomial")) {
+                // Jalankan perhitungan dan tampilkan hasilnya
+                String fullOutput = captureOutput(() -> interpolator.hitungPolinomial());
+                resultArea.setText(fullOutput);
+
+                // Hitung dan simpan koefisien secara "diam-diam" untuk prediksi nanti
+                Matrix matrixPolinom = interpolator.buatMatrixPolinom();
+                Spl splSolver = new Spl();
+                splSolver.gaussJordan(matrixPolinom); // proses tanpa print
+                double[] koefisien = new double[pointsMatrix.getRow()];
+                for (int i = 0; i < pointsMatrix.getRow(); i++) {
+                    koefisien[i] = matrixPolinom.getELmt(i, pointsMatrix.getRow());
                 }
-            });
-            resultArea.setText(fullOutput);
+                koefisienRef.set(koefisien); // Simpan koefisien
 
-            String finalResultString = captureOutput(() -> {
-                if (interpolator.setDataFromMatrix(pointsMatrix)) {
-                    if (selectedMethod.contains("Polinomial")) {
-                        // Jalankan ulang hanya untuk mendapat hasil akhir
-                        interpolator.hitungPolinomial(new Scanner("q"));
-                    } else {
-                        interpolator.hitungSplineBezier();
-                    }
-                }
-            });
-            // Ekstrak hanya hasil dari output yang ditangkap
-            int lastIndex = finalResultString.lastIndexOf("--- HASIL");
-            if (lastIndex != -1) finalResultString = finalResultString.substring(lastIndex);
+                predictionBox.setVisible(true); // Tampilkan kotak prediksi
+            } else { // Spline Bezier
+                String fullOutput = captureOutput(() -> interpolator.hitungSplineBezier());
+                resultArea.setText(fullOutput);
+            }
+        });
 
-            String cleanContent = "Metode: " + selectedMethod + "\n\n" +
-                    "Input Titik:\n" + pointsMatrix.toString() + "\n\n" + finalResultString;
-            contentToSave.set(cleanContent);
+        predictButton.setOnAction(e -> {
+            String xInput = xField.getText();
+            double[] koefisien = koefisienRef.get();
+            if (xInput == null || xInput.trim().isEmpty() || koefisien == null) {
+                return; // Jangan lakukan apa-apa jika input kosong
+            }
+            try {
+                double x_est = Double.parseDouble(xInput);
+                // Panggil method baru yang kita buat di Interpolasi.java
+                double y_est = interpolator.hitungNilaiY(koefisien, x_est);
+                resultArea.appendText(String.format("\n\n-> Nilai P(%.3f) adalah = %.3f", x_est, y_est));
+            } catch (NumberFormatException nfe) {
+                resultArea.appendText("\n\nError: Input 'x' harus berupa angka yang valid.");
+            }
         });
 
         HBox actionBox = new HBox(10, calculateButton, saveButton);
-        VBox layout = new VBox(10, grid, actionBox, new Separator(), new Label("Hasil:"), resultArea);
+        VBox layout = new VBox(10, grid, actionBox, new Separator(), new Label("Hasil:"), resultArea, predictionBox);
         layout.setPadding(new Insets(10));
         VBox.setVgrow(resultArea, Priority.ALWAYS);
-        return new Scene(layout, 650, 600);
+        return new Scene(layout, 650, 650);
     }
 
     private Scene createRegresiScene() {
@@ -380,9 +411,54 @@ public class App extends Application {
         private Matrix readMatrixFromTextArea(TextArea textArea) {
             String text = textArea.getText().trim();
             if (text.isEmpty()) return null;
+
             try {
-                return new Matrix(new Scanner(text));
+                // --- LOGIKA BARU YANG SEPENUHNYA MEMPERBAIKI MASALAH GUI ---
+
+                // 1. Pisahkan seluruh blok teks menjadi baris-baris
+                String[] lines = text.split("\\r?\\n");
+                if (lines.length == 0) return null;
+
+                // 2. Tentukan dimensi matriks dari baris pertama yang tidak kosong
+                int rows = lines.length;
+                int cols = 0;
+                for(String line : lines) {
+                    if(!line.trim().isEmpty()){
+                        cols = line.trim().split("\\s+").length;
+                        break;
+                    }
+                }
+                if(cols == 0) return null; // Terjadi jika semua baris kosong
+
+                Matrix matrix = new Matrix(rows, cols);
+
+                // 3. Isi matriks baris per baris
+                for (int i = 0; i < rows; i++) {
+                    String[] values = lines[i].trim().split("\\s+");
+
+                    // Mengatasi jika ada baris kosong di tengah-tengah input
+                    if (values.length == 1 && values[0].isEmpty()) {
+                        for (int j = 0; j < cols; j++) matrix.setElmt(i, j, 0);
+                        continue;
+                    }
+
+                    // Pastikan jumlah kolom konsisten
+                    if (values.length != cols) {
+                        System.out.println("Error: Jumlah kolom tidak konsisten pada baris " + (i + 1));
+                        return null; // Tandai sebagai input tidak valid
+                    }
+
+                    // Parsing nilai dan masukkan ke matriks
+                    for (int j = 0; j < cols; j++) {
+                        double val = matrix.parseInput(values[j]); // Gunakan parseInput yang sudah ada
+                        matrix.setElmt(i, j, val);
+                    }
+                }
+                return matrix;
+                // --- AKHIR PERBAIKAN ---
+
             } catch (Exception e) {
+                System.out.println("Error saat mem-parsing input dari TextArea: " + e.getMessage());
                 return null;
             }
         }

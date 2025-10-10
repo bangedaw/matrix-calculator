@@ -28,10 +28,9 @@ public class Interpolasi {
         return true;
     }
 
-    // --- Metode-metode perhitungan (hitungPolinomial, hitungSplineBezier, dll.) ---
-    // Metode-metode ini sebagian besar tetap sama, hanya parameter scanner yang diteruskan.
 
-    public void hitungPolinomial(Scanner scanner) {
+    // GANTI method hitungPolinomial yang sudah diubah sebelumnya dengan ini:
+    public double[] hitungPolinomial() {
         Matrix matrixPolinom = buatMatrixPolinom();
         System.out.println("\nMatriks SPL yang terbentuk:");
         matrixPolinom.printMatrix();
@@ -51,22 +50,8 @@ public class Interpolasi {
         System.out.println("\n--- HASIL INTERPOLASI POLINOMIAL ---");
         System.out.println("Persamaan Polinomial: " + bangunPersamaanString(koefisien));
 
-        System.out.print("\nMasukkan nilai x untuk diestimasi (ketik huruf untuk keluar): ");
-        while (true) {
-            String nextInput = scanner.nextLine();
-            if (nextInput.isEmpty()) continue; // kalo user enter doang
-            try {
-                double x_est = Double.parseDouble(nextInput);
-                double y_est = 0;
-                for (int i = 0; i < n; i++) {
-                    y_est += koefisien[i] * Math.pow(x_est, i);
-                }
-                System.out.printf(">> Nilai P(%.3f) adalah = %.3f\n", x_est, y_est);
-                System.out.print("\nMasukkan nilai x lain untuk diestimasi (ketik huruf untuk keluar): ");
-            } catch (NumberFormatException e) {
-                break; // keluar loop kalo input bukan angka
-            }
-        }
+        // Kembalikan array koefisien agar bisa dipakai di tempat lain
+        return koefisien;
     }
 
     public void hitungSplineBezier() {
@@ -111,7 +96,7 @@ public class Interpolasi {
     }
 
 
-    private Matrix buatMatrixPolinom() {
+    public Matrix buatMatrixPolinom() {
         Matrix matriks = new Matrix(n, n + 1);
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
@@ -168,17 +153,7 @@ public class Interpolasi {
         return solution;
     }
 
-    public String getPolinomialAsString() {
-        Matrix matrixPolinom = buatMatrixPolinom();
-        Spl splSolver = new Spl();
-        // Proses Gauss-Jordan dilakukan secara internal tanpa printing
-        splSolver.gaussJordan(matrixPolinom);
-
-        double[] koefisien = new double[n];
-        for (int i = 0; i < n; i++) {
-            koefisien[i] = matrixPolinom.getELmt(i, n);
-        }
-
+    public String getPolinomialAsString(double[] koefisien) {
         StringBuilder result = new StringBuilder();
         double minX = xData[0], maxX = xData[0];
         for (double x : xData) {
@@ -192,5 +167,12 @@ public class Interpolasi {
         return result.toString();
     }
 
+    public double hitungNilaiY(double[] koefisien, double x_est) {
+        double y_est = 0;
+        for (int i = 0; i < n; i++) {
+            y_est += koefisien[i] * Math.pow(x_est, i);
+        }
+        return y_est;
+    }
 }
 
