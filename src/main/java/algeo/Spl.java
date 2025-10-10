@@ -71,10 +71,12 @@ public class Spl {
         Matrix a = m.copyMatrixbuatCramer();
         System.out.println("Matriks A:");
         a.printMatrix();
+
         double detA = det.determinanAja(a);
 
-        if (Math.abs(detA) > 1e-9) {
-            System.out.printf("\nDETERMINAN DARI MATRIKS A: %.3f\n\n", detA);
+        // [FIX] Gunakan toleransi yang sama kecilnya dengan di InversSolver
+        if (Math.abs(detA) > 1e-20) {
+            System.out.printf("\nDETERMINAN DARI MATRIKS A: %.12g\n\n", detA);
             double[] solutions = new double[m.getCol() - 1];
 
             for (int i = 0; i < m.getCol() - 1; i++) {
@@ -86,7 +88,7 @@ public class Spl {
                 temp.printMatrix();
                 double detAi = det.determinanAja(temp);
                 solutions[i] = detAi / detA;
-                System.out.printf("x%d = det(A%d)/det(A) = %.3f / %.3f = %.3f\n\n",
+                System.out.printf("x%d = det(A%d)/det(A) = %.3f / %.12g = %.3f\n\n",
                         i + 1, i + 1, detAi, detA, solutions[i]);
             }
 
@@ -97,7 +99,7 @@ public class Spl {
             }
 
         } else {
-            System.out.println("Determinan A = 0, sehingga tidak dapat dicari menggunakan Kaidah Cramer.");
+            System.out.println("Determinan A = 0 (atau mendekati nol), sehingga tidak dapat dicari menggunakan Kaidah Cramer.");
             System.out.println("\n---- KESIMPULAN ----");
             System.out.println("SPL tidak memiliki solusi unik (bisa banyak solusi atau tidak ada solusi).");
         }
@@ -109,7 +111,7 @@ public class Spl {
         double detA = det.determinanAja(a);
         StringBuilder sb = new StringBuilder();
 
-        if (Math.abs(detA) > 1e-9) {
+        if (Math.abs(detA) > 1e-20) {
             sb.append("SPL punya solusi unik:\n");
             for (int i = 0; i < m.getCol() - 1; i++) {
                 Matrix temp = m.copyMatrixbuatCramer();

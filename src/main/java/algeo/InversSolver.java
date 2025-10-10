@@ -1,3 +1,6 @@
+// PASTE DAN GANTI SELURUH ISI FILE INI
+// File: algeo1-interupsi-diameter/src/main/java/algeo/InversSolver.java
+
 package algeo;
 
 import java.util.Scanner;
@@ -64,7 +67,7 @@ public class InversSolver {
 
     public void findInverseMenu(Matrix matriksInput) {
         if (!matriksInput.isMatrixValid()){
-            return; // Hentikan jika matriks tidak valid (misal, file tidak ditemukan)
+            return;
         }
 
         if (matriksInput.getRow() != matriksInput.getCol()) {
@@ -73,7 +76,6 @@ public class InversSolver {
         }
 
         Scanner scanner = new Scanner(System.in);
-        // Minta pilihan metode
         System.out.println("\nPilih metode untuk mencari matriks balikan:");
         System.out.println("1. Metode Augmentasi (Reduksi Baris)");
         System.out.println("2. Metode Adjoin");
@@ -92,7 +94,6 @@ public class InversSolver {
             inverseMatrix = findInverseByAdjoin(matriksInput);
         }
 
-        // Tampilkan hasil akhir
         if (inverseMatrix == null) {
             System.out.println("\nMatriks input adalah matriks singular (determinan = 0), sehingga tidak memiliki balikan.");
         } else {
@@ -123,7 +124,14 @@ public class InversSolver {
 
         for (int i = 0; i < n; i++) {
             if (Math.abs(aug.getELmt(i, i) - 1.0) > 1e-9) {
-                return null;
+                boolean isRowAlmostZero = true;
+                for(int j = 0; j < n; j++){
+                    if(Math.abs(aug.getELmt(i,j)) > 1e-9){
+                        isRowAlmostZero = false;
+                        break;
+                    }
+                }
+                if(isRowAlmostZero) return null;
             }
         }
 
@@ -141,12 +149,12 @@ public class InversSolver {
         int n = A.getRow();
         Determinan detUtil = new Determinan();
 
-        System.out.println("1. Menghitung determinan matriks A dengan ekspansi kofaktor:");
-        // Memanggil ekspansiKofaktor agar langkahnya tercetak
-        double det = detUtil.ekspansiKofaktor(A);
-        System.out.printf("\nDeterminan(A) = %.3f\n", det);
+        System.out.println("1. Menghitung determinan matriks A (menggunakan metode numerik stabil)...");
+        double det = detUtil.determinanAja(A);
+        System.out.printf("\nDeterminan(A) = %.12g\n", det);
 
-        if (Math.abs(det) < 1e-9) {
+        // [FIX] Toleransi diperkecil agar tidak menganggap determinan kecil sebagai nol
+        if (Math.abs(det) < 1e-20) {
             return null;
         }
 
@@ -175,7 +183,6 @@ public class InversSolver {
         return inverse;
     }
 
-    // GANTI method solveWithInverseSilent YANG LAMA dengan ini
     public String solveWithInverseSilent(Matrix augmentedMatrix) {
         int n = augmentedMatrix.getRow();
         if (n != augmentedMatrix.getCol() - 1) {

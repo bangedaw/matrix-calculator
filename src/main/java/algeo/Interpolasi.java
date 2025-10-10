@@ -174,5 +174,53 @@ public class Interpolasi {
         }
         return y_est;
     }
+
+    public String getSplineBezierAsString() {
+        if (n <= 2) {
+            return "Interpolasi Spline Bezier membutuhkan minimal 3 titik.";
+        }
+
+        int size = n - 2;
+        Matrix A = new Matrix(size, size);
+        Matrix bx = new Matrix(size, 1);
+        Matrix by = new Matrix(size, 1);
+
+        // Membangun matriks A, bx, dan by (logika ini sama seperti di hitungSplineBezier)
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+                if (i == j) A.setElmt(i, j, 4.0);
+                else if (Math.abs(i - j) == 1) A.setElmt(i, j, 1.0);
+                else A.setElmt(i, j, 0.0);
+            }
+        }
+        for (int i = 0; i < size; i++) {
+            bx.setElmt(i, 0, 6 * xData[i+1]);
+            by.setElmt(i, 0, 6 * yData[i+1]);
+        }
+        bx.setElmt(0, 0, bx.getELmt(0, 0) - xData[0]);
+        by.setElmt(0, 0, by.getELmt(0, 0) - yData[0]);
+        bx.setElmt(size - 1, 0, bx.getELmt(size - 1, 0) - xData[n-1]);
+        by.setElmt(size - 1, 0, by.getELmt(size - 1, 0) - yData[n-1]);
+
+        // Menyelesaikan SPL secara "diam" menggunakan metode invers statis
+        Matrix A_inv = Invers.inverse(A);
+        if (A_inv == null) {
+            return "Gagal menghitung: matriks bersifat singular.";
+        }
+        Matrix solX = A_inv.multiply(bx);
+        Matrix solY = A_inv.multiply(by);
+
+        // Membangun string hasil
+        StringBuilder sb = new StringBuilder();
+        sb.append("--- HASIL INTERPOLASI SPLINE BEZIER KUBIK ---\n");
+        sb.append("Titik-titik kontrol (B) yang ditemukan:\n");
+        sb.append(String.format("B_0 = (%.3f, %.3f)\n", xData[0], yData[0]));
+        for (int i = 0; i < size; i++) {
+            sb.append(String.format("B_%d = (%.3f, %.3f)\n", i + 1, solX.getELmt(i,0), solY.getELmt(i,0)));
+        }
+        sb.append(String.format("B_%d = (%.3f, %.3f)\n", n - 1, xData[n-1], yData[n-1]));
+
+        return sb.toString();
+    }
 }
 
