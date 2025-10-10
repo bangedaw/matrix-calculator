@@ -1,7 +1,7 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/M53Bs6Dv)
 # Aljabar Linier dan Geometri Tubes 1
 
-![image](https://raw.githubusercontent.com/IRK-23/algeo1-interupsi-diameter/main/Untitled%20design.png)
+![image](https://github.com/IRK-23/algeo1-interupsi-diameter/blob/main/Untitled%20design.png?raw=true)
 
 Project ini merupakan pemenuhan pada Tugas Besar 1 IF2123 Aljabar Linier dan Geometri 2025/2026 yang dilakukan oleh kelompok Interupsi Diameter! yang berisikan:
 | Nama | NIM |
