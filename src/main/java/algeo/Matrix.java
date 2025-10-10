@@ -143,7 +143,7 @@ public class Matrix {
     }
 
     public double parseInput(String input) {
-        String sanitizedInput = input.replace(',', '.').replace("(", "").replace(")", ""); // Ganti koma dengan titik
+        String sanitizedInput = input.replace(',', '.').replace("(", "").replace(")", "").replace('−', '-');
 
         if (sanitizedInput.contains("/")) {
             String[] fraction = sanitizedInput.split("/");
