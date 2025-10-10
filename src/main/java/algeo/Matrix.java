@@ -140,7 +140,7 @@ public class Matrix {
         for (int i = 0; i < getRow(); i++) {
             for (int j = 0; j < getCol(); j++) {
                 double temp = getELmt(i,j);
-                if (temp == -0.0){
+                if (temp < 1e-9){
                     temp = 0.0;
                 }
                 System.out.printf("%.3f ", temp);
@@ -218,7 +218,7 @@ public class Matrix {
         }
     }
 
-    public void readMatrix(Scanner scanner) { // Tambahkan parameter di sini
+    public void readMatrix(Scanner scanner) {
         for (int i = 0; i < getRow(); i++) {
             for (int j = 0; j < getCol(); j++) {
                 String input = scanner.next();

@@ -18,7 +18,7 @@ public class Spl {
                 }
 
                 double val = m.getELmt(prosesRow, prosesCol);
-                if (val != 0.0) {
+                if (!(val < 1e-9)) {
                     m.kaliBaris(prosesRow + 1, (1 / val));
                     System.out.println("*) Membuat angka bukan nol pertama menjadi 1 pada baris ke-" + (prosesRow + 1));
                     m.printMatrix();
@@ -26,7 +26,7 @@ public class Spl {
 
                 for (int i = prosesRow + 1; i < m.getRow(); i++){
                     double temp = m.getELmt(i, prosesCol);
-                    if (temp != 0) {
+                    if (!(temp < 1e-9)) {
                         m.tambahBaris(i + 1, prosesRow + 1, -temp);
                         System.out.println("*) Membuat angka dibawah 1 menjadi 0 pada baris ke-" + (i + 1));
                         m.printMatrix();
@@ -55,7 +55,7 @@ public class Spl {
             if (prosesCol != -1) {
                 for (int k = i - 1; k >= 0; k--) {
                     double factor = m.getELmt(k, prosesCol);
-                    if (factor != 0.0) {
+                    if (!(factor < 1e-9)) {
                         m.tambahBaris(k + 1, i + 1, -factor);
                         System.out.println("*) Membuat 0 di atas 1 pada baris ke-" + (k + 1) + ", kolom " + (prosesCol + 1));
                         m.printMatrix();
@@ -111,11 +111,14 @@ public class Spl {
 
 
     public void printSPL(Matrix m) {
-        System.out.println(getSolutionAsString(m));
+        System.out.println(solusiSPL(m));
     }
 
-    public String getSolutionAsString(Matrix m) {
+
+    public String solusiSPL(Matrix m) {
         StringBuilder result = new StringBuilder();
+        result.append("---- KESIMPULAN ----\n");
+
         for (int i = 0; i < m.getRow(); i++) {
             boolean isRowZero = true;
             for (int j = 0; j < m.getCol() - 1; j++) {
@@ -125,32 +128,94 @@ public class Spl {
                 }
             }
             if (isRowZero && Math.abs(m.getELmt(i, m.getCol() - 1)) > 1e-9) {
-                return "SPL tidak memiliki solusi (inkonsisten).";
+                result.append("SPL tidak memiliki solusi (inkonsisten).");
+                return result.toString();
             }
         }
 
-        boolean[] isPivotVar = new boolean[m.getCol() - 1];
+        int numVars = m.getCol() - 1;
+        boolean[] isPivotVar = new boolean[numVars];
         int pivotCount = 0;
-        for(int i = 0; i < m.getRow(); i++) {
-            for (int j = 0; j < m.getCol() - 1; j++) {
-                if(Math.abs(m.getELmt(i,j)) > 1e-9) {
-                    if(!isPivotVar[j]) {
+        int[] pivotColInRow = new int[m.getRow()];
+
+        for (int i = 0; i < m.getRow(); i++) {
+            pivotColInRow[i] = -1;
+            for (int j = 0; j < numVars; j++) {
+                if (Math.abs(m.getELmt(i, j)) > 1e-9) {
+                    if (!isPivotVar[j]) {
                         isPivotVar[j] = true;
                         pivotCount++;
+                        pivotColInRow[i] = j;
                     }
                     break;
                 }
             }
         }
 
-        if(pivotCount == m.getCol() - 1) {
+        if (pivotCount == numVars) {
             result.append("SPL punya solusi unik:\n");
-            for (int i = 0; i < m.getCol() - 1; i++) {
-                result.append(String.format("x%d = %.3f\n", i + 1, m.getELmt(i, m.getCol() - 1)));
+            double[] solutions = new double[numVars];
+            for (int i = m.getRow() - 1; i >= 0; i--) {
+                if (pivotColInRow[i] != -1) {
+                    int pivotVarIndex = pivotColInRow[i];
+                    double sumOfOthers = 0.0;
+                    for (int j = pivotVarIndex + 1; j < numVars; j++) {
+                        sumOfOthers += m.getELmt(i, j) * solutions[j];
+                    }
+                    solutions[pivotVarIndex] = (m.getELmt(i, numVars) - sumOfOthers) / m.getELmt(i, pivotVarIndex);
+                }
             }
+            for (int i = 0; i < solutions.length; i++) {
+                result.append(String.format("x%d = %.3f\n", i + 1, solutions[i]));
+            }
+
         } else {
-            result.append("SPL memiliki banyak solusi (parametrik):\n");
-            result.append("(Solusi dalam bentuk parametrik)");
+            result.append("SPL memiliki banyak solusi:\n");
+
+            String[] solutions = new String[numVars];
+            int paramCount = 1;
+            for (int i = 0; i < numVars; i++) {
+                if (!isPivotVar[i]) {
+                    solutions[i] = "s" + paramCount++;
+                }
+            }
+
+            for (int i = m.getRow() - 1; i >= 0; i--) {
+                if (pivotColInRow[i] == -1) continue;
+
+                int pivotVarIndex = pivotColInRow[i];
+                StringBuilder sb = new StringBuilder();
+                boolean firstTerm = true;
+
+                double constant = m.getELmt(i, numVars);
+
+                for (int j = pivotVarIndex + 1; j < numVars; j++) {
+                    if (Math.abs(m.getELmt(i, j)) > 1e-9) {
+
+                        double coeff = -m.getELmt(i, j);
+                        if (sb.length() > 0) {
+                            if (coeff > 0) sb.append(" + "); else sb.append(" - ");
+                        } else {
+                            if (coeff < 0) sb.append("-");
+                        }
+                        sb.append(String.format("%.3f", Math.abs(coeff))).append(solutions[j]);
+                    }
+                }
+
+                if (Math.abs(constant) > 1e-9 || sb.length() == 0) {
+                    if (sb.length() > 0) {
+                        if (constant > 0) sb.insert(0, String.format("%.3f + ", constant));
+                        else sb.insert(0, String.format("-%.3f ", Math.abs(constant)));
+                    } else {
+                        sb.append(String.format("%.3f", constant));
+                    }
+                }
+                solutions[pivotVarIndex] = sb.toString();
+            }
+
+            for (int i = 0; i < numVars; i++) {
+                result.append(String.format("x%d = %s\n", i + 1, solutions[i]));
+            }
         }
         return result.toString().trim();
     }

@@ -126,7 +126,7 @@ public class App extends Application {
                 } else {
                     splSolver.gauss(matrixForSilentProcess);
                 }
-                finalResultString = splSolver.getSolutionAsString(matrixForSilentProcess);
+                finalResultString = splSolver.solusiSPL(matrixForSilentProcess);
             }
 
             String cleanContent = "Metode: " + selectedMethod + "\n\n" +

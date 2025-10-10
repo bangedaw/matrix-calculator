@@ -116,6 +116,21 @@ public class Main {
         return matriksHasil;
     }
 
+    private static void askToSaveFile(Scanner scanner, String contentToSave) {
+        System.out.print("\nApakah Anda ingin menyimpan hasil ke dalam file? (y/n): ");
+        String choice = scanner.nextLine();
+        while (!choice.equalsIgnoreCase("y") && !choice.equalsIgnoreCase("n")) {
+            System.out.print("Input tidak valid! y/n!");
+            choice = scanner.nextLine();
+        }
+
+        if (choice.equalsIgnoreCase("y")) {
+            System.out.print("Masukkan nama file (contoh: hasil.txt): ");
+            String filename = scanner.nextLine();
+            // Kita menggunakan null untuk Stage karena ini adalah aplikasi CLI
+            FileSaver.saveTextToFile(null, contentToSave, filename);
+        }
+    }
 
     public static void splMenu(Scanner scanner) {
         System.out.println("\n----- SPL -----");
