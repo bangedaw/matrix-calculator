@@ -104,8 +104,8 @@ public class Main {
             System.out.println("Masukkan path file (contoh: test/spl1.txt): ");
             String filePath = scanner.nextLine();
             matriksHasil = new Matrix(filePath);
-            while (matriksHasil.getCol() != 2 || matriksHasil.getRow() <= 0 || matriksHasil.getRow() > 1001){
-                System.out.println("Error! Min 1 dan Max 1001 untuk banyaknya titik dan formatnya harus x y yang dipisah spasi!");
+            while (matriksHasil.getCol() != 2 || matriksHasil.getRow() <= 1 || matriksHasil.getRow() > 1001){
+                System.out.println("Error! Min 2 (Polinomial) atau 3 (Spline Bezier) dan Max 1001 untuk banyaknya titik dan formatnya harus x y yang dipisah spasi!");
                 System.out.println("Masukkan path file (contoh: test/spl1.txt): ");
                 filePath = scanner.nextLine();
                 matriksHasil = new Matrix(filePath);
@@ -370,10 +370,11 @@ public class Main {
                 }
 
             } else { // Opsi 2: Spline Bezier
+                if (pointsMatrix.getRow() < 3) return;
                 nama = "Interpolasi Spline Bezier";
                 opsiInterpolasi.hitungSplineBezier();
                 // Untuk Spline Bezier, kita bisa buat string hasil manual jika perlu disimpan
-                hasil = "Hasil Interpolasi Spline Bezier telah ditampilkan di atas.";
+                hasil = opsiInterpolasi.getSplineBezierAsString();
             }
 
             String contentToSave = "Metode Interpolasi: " + nama + "\n\n" +

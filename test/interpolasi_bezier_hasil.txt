@@ -1,0 +1,11 @@
+Metode Interpolasi: Interpolasi Spline Bezier
+
+Input Titik:
+0,000 0,000
+3,000 11,000
+6,000 -4,000
+8,000 0,000
+11,000 -10,000
+17,000 0,000
+
+Hasil Interpolasi Spline Bezier telah ditampilkan di atas.
